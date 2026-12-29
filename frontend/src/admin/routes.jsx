@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from './layouts/AdminLayout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import Enquiries from './pages/Enquiries.jsx';
 import Placeholder from './pages/Placeholder.jsx';
 import SuperAdminOnly from './components/SuperAdminOnly.jsx';
@@ -18,6 +19,7 @@ import { menu } from './config/menu.js';
 import './admin.css';
 
 const built = {
+  dashboard: <Dashboard />,
   enquiries: <Enquiries />,
   users: <Users />,
   brand: <BrandCredit />,
