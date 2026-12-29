@@ -206,7 +206,8 @@ export default function Contact() {
     apiRequest('public/footer.php').then((result) => setContact(result.footer.settings)).catch(() => setContact(null));
   }, []);
   useEffect(() => {
-    if (hash && sections.form) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    // #enquiry and #enquiry-form both mean the form; go there at once
+    if (hash && sections.form) document.getElementById(hash.startsWith('#enquiry') ? 'enquiry' : hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   }, [hash, key, sections.form]);
 
   return (
