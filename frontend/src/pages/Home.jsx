@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import usePageMeta from '../hooks/usePageMeta.js';
+import { Capabilities, Faq, PropertyTypes } from '../components/NewSections.jsx';
 import Hero from '../components/Hero.jsx';
 import WhoWeAre from '../components/WhoWeAre.jsx';
 import Expertise from '../components/Expertise.jsx';
@@ -9,12 +10,9 @@ import Clients from '../components/Clients.jsx';
 import BuildTogether from '../components/BuildTogether.jsx';
 import { useSite } from '../config/SiteContext.jsx';
 
-// The other home page sections are added one at a time.
 export default function Home() {
   const { name } = useSite();
-  useEffect(() => {
-    document.title = `Home | ${name}`;
-  }, [name]);
+  usePageMeta('home', `Home | ${name}`, name);
 
   return (
     <>
@@ -22,9 +20,12 @@ export default function Home() {
       <WhoWeAre />
       <Expertise />
       <WhatWeDo />
+      <PropertyTypes />
+      <Capabilities />
       <Advantage />
       <SelectedWork />
       <Clients />
+      <Faq />
       <BuildTogether />
     </>
   );

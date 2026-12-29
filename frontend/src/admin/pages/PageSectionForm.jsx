@@ -6,36 +6,46 @@ import { ICONS } from '../../components/sectionIcons.js';
 
 // Each entry: [type, name, label, max length or help text]
 const ABOUT = {
-  hero: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page.'],
-    ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 1860 × 840, darker on the left.']],
+  hero: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page.'], ['text', 'highlight', 'Highlighted line', 80],
+    ['area', 'description', 'Description', 400], ['text', 'alt', 'Background image description (alt text)', 150], ['image', 'image', 'Background image', 'A wide picture, about 1860 × 840, darker on the left.']],
   who: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page.'],
     ['area', 'body', 'Text', 3000, 'Leave an empty line between paragraphs.'], ['show', 'show_closing', 'Show the closing paragraph'], ['area', 'closing', 'Closing paragraph', 600],
-    ['show', 'show_images', 'Show the photos'], ['image', 'image', 'Large photo', 'A wide photo, about 1200 × 900.'], ['photo', 'image2', 'Front photo (tall, about 900 × 1200)']],
-  purpose: [['show', 'show_section', 'Show this section'], ['show', 'show_vision', 'Show the vision'], ['text', 'vision_title', 'Vision heading', 40], ['area', 'vision_text', 'Vision text', 900],
+    ['show', 'show_images', 'Show the photos'], ['image', 'image', 'Large photo', 'A wide photo, about 1200 × 900.'], ['photo', 'image2', 'Front photo (tall, about 900 × 1200)'],
+    ['text', 'alt', 'Large photo description (alt text)', 150], ['text', 'alt2', 'Front photo description (alt text)', 150]],
+  purpose: [['show', 'show_section', 'Show this section'], ['text', 'heading', 'Heading above both', 80], ['show', 'show_vision', 'Show the vision'], ['text', 'vision_title', 'Vision heading', 40], ['area', 'vision_text', 'Vision text', 900],
     ['show', 'show_mission', 'Show the mission'], ['text', 'mission_title', 'Mission heading', 40], ['area', 'mission_text', 'Mission text', 900]],
   values: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['area', 'description', 'Description', 400], ['show', 'show_cards', 'Show the cards']],
-  process: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['show', 'show_cards', 'Show the steps']],
+  process: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['area', 'description', 'Intro line', 400], ['show', 'show_cards', 'Show the steps']],
   commitment: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['image', 'image', 'Background image', 'A wide picture, about 1700 × 725. It is shaded navy on the page.'], ['show', 'show_cards', 'Show the cards']],
+  faq: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120],
+    ['image', 'image', 'Background picture', 'A wide picture, about 1600 × 900. It is shown behind the questions.'], ['show', 'show_cards', 'Show the questions']],
   connect: [['show', 'show_section', 'Show this section'], ['text', 'title', 'Heading', 120], ['text', 'description', 'Line under the heading', 400],
     ['image', 'image', 'Background image', 'A wide picture, about 2100 × 725.'], ['show', 'show_button', 'Show the button'], ['text', 'button_label', 'Button text', 40], ['text', 'button_link', 'Button link', 255],
     ['show', 'show_button2', 'Show the second button'], ['text', 'button2_label', 'Second button text', 40], ['text', 'button2_link', 'Second button link', 255]],
 };
 const SERVICES = {
   hero: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page. An & at the start of a line is shown in light blue.'],
-    ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 1860 × 840, darker on the left.'],
+    ['area', 'description', 'Description', 400], ['text', 'alt', 'Background image description (alt text)', 150], ['image', 'image', 'Background image', 'A wide picture, about 1860 × 840, darker on the left.'],
     ['show', 'show_button', 'Show the button'], ['text', 'button_label', 'Button text', 40], ['text', 'button_link', 'Button link', 255]],
   core: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['area', 'description', 'Description', 400], ['show', 'show_cards', 'Show the services']],
   capabilities: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['area', 'description', 'Description', 400],
     ['image', 'image', 'Background image', 'A wide picture, about 1700 × 725. It is shaded navy on the page.'], ['show', 'show_cards', 'Show the cards']],
+  properties: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40], ['area', 'description', 'Description', 400], ['show', 'show_cards', 'Show the cards']],
+  process: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40], ['show', 'show_cards', 'Show the steps']],
+  featured: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40], ['area', 'description', 'Description', 400], ['show', 'show_cards', 'Show the projects']],
+  faq: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40], ['area', 'description', 'Line under the heading', 400],
+    ['image', 'image', 'Background picture', 'A wide picture, about 1600 × 900. It is shown behind the questions.'], ['show', 'show_cards', 'Show the questions']],
   promise: [['show', 'show_section', 'Show this section'], ['text', 'title', 'Heading', 120], ['area', 'description', 'Text', 400], ['image', 'image', 'Background image', 'A wide picture. It is shaded navy on the page.']],
   connect: ABOUT.connect,
 };
 const GROUP = [['show', 'show_section', 'Show this section'], ['text', 'title', 'Heading', 120], ['area', 'description', 'Description', 400], ['show', 'show_cards', 'Show the projects']];
 const PROJECTS = {
   hero: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page.'], ['text', 'highlight', 'Highlighted words', 40],
-    ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 2100 × 725, darker on the left.'],
-    ['text', 'tab1', 'First tab name', 40], ['text', 'tab2', 'Second tab name', 40], ['text', 'tab3', 'Third tab name', 40]],
+    ['area', 'description', 'Description', 400], ['text', 'alt', 'Background image description (alt text)', 150], ['image', 'image', 'Background image', 'A wide picture, about 2100 × 725, darker on the left.'],
+    ['text', 'tab1', 'First tab name', 40], ['text', 'tab2', 'Second tab name', 40], ['text', 'tab3', 'Third tab name', 40], ['text', 'tab4', 'Facilities tab name (shown second)', 40]],
   residential: GROUP, facilities: GROUP, civil: GROUP, interior: GROUP,
+  faq: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120],
+    ['image', 'image', 'Background picture', 'A wide picture, about 1600 × 900. It is shown behind the questions.'], ['show', 'show_cards', 'Show the questions']],
   connect: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading, first line', 40], ['text', 'highlight', 'Highlighted word', 40], ['text', 'title_end', 'Words after it', 40],
     ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 1400 × 480. It is shaded dark navy on the page.'],
     ['show', 'show_button', 'Show the button'], ['text', 'button_label', 'Button text', 40], ['text', 'button_link', 'Button link', 255],
@@ -43,7 +53,8 @@ const PROJECTS = {
 };
 const CONTACT = {
   hero: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading, first line', 40], ['text', 'highlight', 'Highlighted line', 40], ['text', 'title_end', 'Last line', 40],
-    ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 2170 × 725, darker on the left.']],
+    ['area', 'description', 'Description', 400], ['text', 'alt', 'Background image description (alt text)', 150], ['image', 'image', 'Background image', 'A wide picture, about 2170 × 725, darker on the left.'],
+    ['show', 'show_button', 'Show the enquiry button'], ['text', 'button_label', 'Enquiry button text', 40], ['show', 'show_call', 'Show the call button'], ['text', 'call_label', 'Call button text (the number comes from the Footer)', 40]],
   form: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['area', 'title', 'Heading', 120, 'Each line here is a line on the page.'], ['text', 'highlight', 'Highlighted word', 40], ['area', 'description', 'Description', 400],
     ['show', 'show_phone', 'Show the phone number card'], ['show', 'show_email', 'Show the email card'], ['show', 'show_address', 'Show the address card'],
     ['text', 'form_title', 'Form heading', 80], ['text', 'form_text', 'Line under the form heading', 200],
@@ -54,26 +65,34 @@ const CONTACT = {
     ['text', 'service_label', 'Service label', 40], ['text', 'service_hint', 'Service hint text', 60],
     ['text', 'location_label', 'Location label', 40], ['text', 'location_hint', 'Location hint text', 60],
     ['text', 'message_label', 'Message label', 40], ['text', 'message_hint', 'Message hint text', 60],
-    ['text', 'button_label', 'Button text', 40], ['text', 'success_message', 'Message after sending', 200]],
+    ['text', 'button_label', 'Button text', 40], ['text', 'success_message', 'Message after sending', 200], ['text', 'failure_message', 'Message if sending fails', 200], ['text', 'privacy_note', 'Line under the button', 200],
+    ['text', 'hours_label', 'Office hours heading', 40], ['area', 'hours', 'Office hours (the card is hidden while empty)', 200]],
   location: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading', 120], ['text', 'highlight', 'Highlighted word', 40], ['text', 'description', 'Description', 400],
-    ['show', 'show_map', 'Show the map'], ['text', 'map_query', 'Place shown on the map', 200]],
+    ['show', 'show_map', 'Show the map'], ['text', 'map_query', 'Place shown on the map', 200], ['text', 'map_title', 'Map description', 150]],
+  steps: [['show', 'show_section', 'Show this section'], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40], ['show', 'show_cards', 'Show the steps']],
+  faq: [['show', 'show_section', 'Show this section'], ['text', 'title', 'Heading', 80], ['text', 'highlight', 'Highlighted words', 40],
+    ['image', 'image', 'Background picture', 'A wide picture, about 1600 × 900. It is shown behind the questions.'], ['show', 'show_cards', 'Show the questions']],
   connect: [['show', 'show_section', 'Show this section'], ['text', 'label', 'Small label', 40], ['text', 'title', 'Heading, first line', 120], ['text', 'highlight', 'Highlighted word', 40], ['text', 'title_end', 'Words after it', 40],
     ['area', 'description', 'Description', 400], ['image', 'image', 'Background image', 'A wide picture, about 2100 × 750, darker on the left.'],
-    ['show', 'show_button', 'Show the button'], ['text', 'button_label', 'Button text', 40], ['text', 'button_link', 'Button link', 255]],
+    ['show', 'show_button', 'Show the button'], ['text', 'button_label', 'Button text', 40], ['text', 'button_link', 'Button link', 255], ['text', 'alt', 'Background image description (alt text)', 150]],
 };
 const FORMS = { 'about-us': ABOUT, services: SERVICES, projects: PROJECTS, 'contact-us': CONTACT };
 const project = (text, rows) => ({ noun: 'project', text, rows, photo: true, max: 40, home: true });
 // What the cards of a section hold
 const CARDS = {
   values: { noun: 'card', text: 'Short text', colour: true },
+  steps: { noun: 'step', text: 'Short text', plain: true, max: 6 },
+  faq: { noun: 'question', text: 'Answer', rows: 4, plain: true, max: 12, titleMax: 160 },
+  properties: { noun: 'card', text: 'Short text', photo: true, plain: true, alt: true },
+  featured: { noun: 'project', text: 'Short text', photo: true, plain: true, alt: true, button: true, max: 6 },
   process: { noun: 'step', text: 'Short text' },
   commitment: { noun: 'card', text: 'Short text' },
-  core: { noun: 'service', text: 'Points (one on each line)', photo: true, rows: 7 },
-  capabilities: { noun: 'card', photo: true },
+  core: { noun: 'service', text: 'Points (one on each line)', photo: true, rows: 7, intro: true, alt: true, button: true },
+  capabilities: { noun: 'card', text: 'Short description', photo: true, alt: true },
   form: { noun: 'service option', plain: true, max: 12 },
   residential: project('Category'),
   facilities: project('Category'),
-  civil: project('Scope on the first line, client on the second'),
+  civil: { ...project('Scope on the first line, client on the second'), intro: true },
   interior: project(),
 };
 
@@ -152,8 +171,8 @@ export default function PageSectionForm({ page, name, canEdit, notify }) {
               </>
             )}
             <div className="grid">
-              <Field label="Name" error={errors[`card_${index}`]}>
-                <input value={card.title} maxLength={80} onChange={(e) => change(index, { title: e.target.value })} />
+              <Field label={name === 'faq' ? 'Question' : 'Name'} error={errors[`card_${index}`]}>
+                <input value={card.title} maxLength={card_.titleMax ?? 80} onChange={(e) => change(index, { title: e.target.value })} />
               </Field>
               {!card_.plain && card_.max !== 40 && (
               <Field label="Icon">
@@ -170,10 +189,30 @@ export default function PageSectionForm({ page, name, canEdit, notify }) {
                   </select>
                 </Field>
               )}
+              {(card_.home || card_.alt) && (
+                <Field wide label="Image description (alt text)">
+                  <input value={card.alt ?? ''} maxLength={150} onChange={(e) => change(index, { alt: e.target.value })} />
+                </Field>
+              )}
+              {card_.intro && (
+                <Field wide label={card_.home ? 'Description' : 'Introduction'}>
+                  <textarea rows={3} value={card.intro ?? ''} maxLength={300} onChange={(e) => change(index, { intro: e.target.value })} />
+                </Field>
+              )}
               {card_.text && (
                 <Field wide label={card_.text}>
                   <textarea rows={card_.rows ?? 2} value={card.summary} maxLength={1200} onChange={(e) => change(index, { summary: e.target.value })} />
                 </Field>
+              )}
+              {card_.button && (
+                <>
+                  <Field label="Button text" help="Leave empty for no button.">
+                    <input value={card.button_label ?? ''} maxLength={40} onChange={(e) => change(index, { button_label: e.target.value })} />
+                  </Field>
+                  <Field label="Button link">
+                    <input value={card.button_link ?? ''} maxLength={255} onChange={(e) => change(index, { button_link: e.target.value })} />
+                  </Field>
+                </>
               )}
             </div>
           </Card>

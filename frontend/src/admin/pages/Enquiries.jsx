@@ -47,7 +47,7 @@ function Detail({ enquiry, timeFormat, canEdit, canDelete, onUnread, onArchive, 
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
   const rows = [
-    ['Company', enquiry.company_name],
+    ['Company', enquiry.company_name || '—'],
     ['Email', <><a href={`mailto:${enquiry.email}`}>{enquiry.email}</a><CopyButton value={enquiry.email} label="email" /></>],
     ['Phone', <><a href={`tel:${enquiry.phone.replace(/[^+\d]/g, '')}`}>{enquiry.phone}</a><CopyButton value={enquiry.phone} label="phone number" /></>],
     ['Service', enquiry.service],

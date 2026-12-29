@@ -10,6 +10,7 @@ require_app_request();
 $old = brand_settings();
 $name = text_value($_POST, 'website_name', 100);
 $slogan = text_value($_POST, 'slogan', 150);
+$logoAlt = text_value($_POST, 'logo_alt', 150);
 $creditOn = ($_POST['credit_enabled'] ?? '') === '1';
 $company = text_value($_POST, 'credit_company', 100);
 $link = text_value($_POST, 'credit_link', 255);
@@ -41,8 +42,8 @@ foreach ($slots as $slot) {
     }
 }
 
-db()->prepare('REPLACE INTO brand_settings (id, website_name, slogan, header_logo, footer_logo, favicon, credit_enabled, credit_company, credit_link) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)')
-    ->execute([$name, $slogan, $paths['header_logo'], $paths['footer_logo'], $paths['favicon'], (int) $creditOn, $company, $link]);
+db()->prepare('REPLACE INTO brand_settings (id, website_name, slogan, header_logo, footer_logo, favicon, credit_enabled, credit_company, credit_link, logo_alt) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    ->execute([$name, $slogan, $paths['header_logo'], $paths['footer_logo'], $paths['favicon'], (int) $creditOn, $company, $link, $logoAlt]);
 array_map('delete_image', $obsolete);
 
 json_response(['success' => true, 'message' => 'Brand settings saved', 'brand' => brand_settings()]);

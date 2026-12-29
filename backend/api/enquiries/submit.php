@@ -29,13 +29,13 @@ $digits = strlen(preg_replace('/\D/', '', $data['phone']));
 $services = array_column(array_filter($form['cards'], fn($card) => $card['visible']), 'title');
 
 $errors = [];
-if (!$length('full_name', 2, 100) || !preg_match("/^[\p{L}\p{M} .'’\-]+$/u", $data['full_name'])) $errors['full_name'] = 'Please enter your full name.';
-if (!$length('company_name', 2, 120)) $errors['company_name'] = 'Please enter your company name.';
+if (!$length('full_name', 2, 100) || !preg_match("/^[\p{L}\p{M} .'’\-]+$/u", $data['full_name'])) $errors['full_name'] = 'Please enter your name.';
+if ($data['company_name'] !== '' && !$length('company_name', 2, 120)) $errors['company_name'] = 'Please enter your company name.';
 if (!$length('email', 5, 190) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL) || !preg_match('/@[^@]+\.[^@.]{2,}$/', $data['email'])) $errors['email'] = 'Please enter a valid email address.';
 if (!preg_match('/^\+?[\d\s()\-]{7,30}$/', $data['phone']) || $digits < 7 || $digits > 15) $errors['phone'] = 'Please enter a valid phone number.';
-if (!in_array($data['service'], $services, true)) $errors['service'] = 'Please select a service.';
+if (!in_array($data['service'], $services, true)) $errors['service'] = 'Please choose a service.';
 if (!$length('project_location', 2, 120)) $errors['project_location'] = 'Please enter the project location.';
-if (!$length('message', 10, 2000)) $errors['message'] = mb_strlen($data['message']) > 2000 ? 'Please keep the message under 2000 characters.' : 'Please write at least 10 characters.';
+if (!$length('message', 10, 2000)) $errors['message'] = mb_strlen($data['message']) > 2000 ? 'Please keep the message under 2000 characters.' : ($data['message'] === '' ? 'Please add a short message.' : 'Please write at least 10 characters.');
 if ($errors) {
     json_response(['success' => false, 'message' => 'Please correct the marked fields.', 'errors' => $errors], 422);
 }

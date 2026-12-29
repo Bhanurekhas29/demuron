@@ -54,7 +54,7 @@ export default function SiteHeader() {
     <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="site-header-in">
         <Link to="/" className="site-brand">
-          <img src={brand.logos.website} alt="" width="80" height="80" />
+          <img src={brand.logos.website} alt={brand.logoAlt} width="80" height="80" />
           <span className="site-names">
             <span className="site-name">{brand.displayName}</span>
             {parts.length > 0 && (

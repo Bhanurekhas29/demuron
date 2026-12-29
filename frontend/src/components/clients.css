@@ -1,5 +1,5 @@
 .clients { padding: 3.5rem 0; background: var(--color-background); text-align: center; }
-.clients h2 { margin: 0; padding: 0 1.25rem; color: var(--color-text); font-size: clamp(1.9rem, 3.2vw, 3.6rem); line-height: 1.2; }
+.clients h2 { margin: 0; padding: 0 1.25rem; color: var(--color-text); font-size: clamp(1.6rem, 2.7vw, 3rem); line-height: 1.2; }
 .clients h2 em { color: var(--color-secondary); font-style: normal; }
 .clients > p { max-width: 46rem; margin: 1rem auto 0; padding: 0 1.25rem; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); font-size: clamp(1rem, 1.12vw, 1.28rem); line-height: 1.65; }
 .clients-row { margin-top: 3rem; overflow: hidden; }

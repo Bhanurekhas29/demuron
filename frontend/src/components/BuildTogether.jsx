@@ -19,11 +19,12 @@ export default function BuildTogether() {
   const s = section.settings;
   // As designed, the last word of the heading starts the second line.
   const words = s.title.trim().split(' ');
-  const lastWord = words.pop();
+  const lastWord = /[.?!]$/.test(s.title.trim()) ? '' : words.pop();
 
   return (
     <section className="together">
       <div className="together-banner" style={s.image ? { '--photo': `url("${mediaUrl(s.image)}")` } : undefined}>
+        {s.alt && <span className="visually-hidden" role="img" aria-label={s.alt} />}
         <p className="together-label">{s.label}</p>
         <h2>{words.join(' ')} <span>{lastWord} <em>{s.highlight}</em></span></h2>
         {s.description && <p className="together-description">{s.description}</p>}

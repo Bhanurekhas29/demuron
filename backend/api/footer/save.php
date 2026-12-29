@@ -27,6 +27,8 @@ if ($settings['email'] !== '' && !filter_var($settings['email'], FILTER_VALIDATE
 if ($settings['phone'] !== '' && !preg_match('/^\+?[0-9 ()-]{6,}$/', $settings['phone'])) $errors['phone'] = 'Use numbers, spaces and dashes only';
 foreach ($services as $i => $item) {
     if (text_value($item, 'label', 80) === '') $errors["service_$i"] = 'Enter a name';
+    $link = text_value($item, 'link', 255);
+    if ($link !== '' && !is_valid_link($link)) $errors["service_$i"] = 'Use a page such as /services, or a full https:// link';
 }
 foreach ($social as $i => $item) {
     $url = text_value($item, 'url', 255);
@@ -44,9 +46,9 @@ $columns = array_keys($settings);
 db()->prepare('REPLACE INTO footer_settings (id, ' . implode(', ', $columns) . ') VALUES (1' . str_repeat(', ?', count($columns)) . ')')
     ->execute(array_values($settings));
 db()->exec('DELETE FROM footer_services');
-$insert = db()->prepare('INSERT INTO footer_services (label, sort_order, visible) VALUES (?, ?, ?)');
+$insert = db()->prepare('INSERT INTO footer_services (label, link, sort_order, visible) VALUES (?, ?, ?, ?)');
 foreach ($services as $i => $item) {
-    $insert->execute([text_value($item, 'label', 80), $i + 1, (int) !empty($item['visible'])]);
+    $insert->execute([text_value($item, 'label', 80), text_value($item, 'link', 255) ?: '/services', $i + 1, (int) !empty($item['visible'])]);
 }
 db()->exec('DELETE FROM social_links');
 $insert = db()->prepare('INSERT INTO social_links (title, url, sort_order) VALUES (?, ?, ?)');

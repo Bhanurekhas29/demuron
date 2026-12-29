@@ -52,6 +52,7 @@ foreach ($cards as $card) {
         $file ? save_image($file, 'home') : ($oldImages[$card['id'] ?? ''] ?? null),
         count($rows) + 1,
         (int) !empty($card['visible']),
+        text_value($card, 'alt', 150),
     ];
 }
 
@@ -59,7 +60,7 @@ db()->beginTransaction();
 db()->prepare('REPLACE INTO whatwedo_settings (id, ' . implode(', ', array_keys($settings)) . ') VALUES (1' . str_repeat(', ?', count($settings)) . ')')
     ->execute(array_values($settings));
 db()->exec('DELETE FROM whatwedo_cards');
-$insert = db()->prepare('INSERT INTO whatwedo_cards (title, summary, icon, link, image, sort_order, visible) VALUES (?, ?, ?, ?, ?, ?, ?)');
+$insert = db()->prepare('INSERT INTO whatwedo_cards (title, summary, icon, link, image, sort_order, visible, alt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
 foreach ($rows as $row) {
     $insert->execute($row);
 }

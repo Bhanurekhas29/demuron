@@ -32,6 +32,7 @@ export default function WhoWeAreForm({ canEdit, notify, onName }) {
               <textarea rows={4} value={s.description} maxLength={600} onChange={(e) => set('description', e.target.value)} />
             </Field>
           </div>
+          <div className="grid">{input('alt', 'Image description (alt text)', 150)}</div>
           <ImagePicker section={section} title="Photo" hint="A square photo, about 1250 × 1250." />
         </Card>
         <Card title="Points">

@@ -13,7 +13,7 @@ export default function Clients() {
   const row = (copy) => (
     <ul aria-hidden={copy || undefined} className={copy ? 'copy' : undefined}>
       {logos.map((card) => (
-        <li key={card.id}><img src={mediaUrl(card.image)} alt={copy ? '' : card.title} /></li>
+        <li key={card.id}><img src={mediaUrl(card.image)} alt={copy ? '' : `${card.title} logo`} /></li>
       ))}
     </ul>
   );

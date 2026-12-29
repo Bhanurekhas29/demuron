@@ -53,6 +53,8 @@ foreach ($cards as $card) {
         $file ? save_image($file, 'home') : ($oldImages[$card['id'] ?? ''] ?? null),
         count($rows) + 1,
         (int) !empty($card['visible']),
+        text_value($card, 'summary', 120),
+        text_value($card, 'alt', 150),
     ];
 }
 
@@ -61,7 +63,7 @@ $values = $settings + ['image' => $image];
 db()->prepare('REPLACE INTO expertise_settings (id, ' . implode(', ', array_keys($values)) . ') VALUES (1' . str_repeat(', ?', count($values)) . ')')
     ->execute(array_values($values));
 db()->exec('DELETE FROM expertise_cards');
-$insert = db()->prepare('INSERT INTO expertise_cards (title, icon, color, image, sort_order, visible) VALUES (?, ?, ?, ?, ?, ?)');
+$insert = db()->prepare('INSERT INTO expertise_cards (title, icon, color, image, sort_order, visible, summary, alt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
 foreach ($rows as $row) {
     $insert->execute($row);
 }

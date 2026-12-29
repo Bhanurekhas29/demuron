@@ -32,7 +32,7 @@ export default function WhoWeAre() {
               const Icon = ICONS[point.icon] ?? Users;
               return (
                 <li key={point.id} style={{ '--delay': `${0.6 + index * 0.2}s` }}>
-                  <div><Icon size={30} strokeWidth={2.25} aria-hidden="true" /> <span>{point.label}</span></div>
+                  <div><Icon size={30} strokeWidth={2.25} aria-hidden="true" /> <span>{point.label}</span>{point.summary && <small>{point.summary}</small>}</div>
                 </li>
               );
             })}
@@ -45,7 +45,7 @@ export default function WhoWeAre() {
 
       {/* Drawn on the design's own coordinates, so the shapes keep their proportions */}
       <div className="who-media reveal" ref={media}>
-        <svg viewBox="958 25 842 730" aria-hidden="true">
+        <svg viewBox="958 25 842 730" role="img" aria-label={s.alt || undefined} aria-hidden={s.alt ? undefined : true}>
           <clipPath id="who-photo">
             <path d="M1215 127H1400L1535 25H1800V687H1065Q1035 687 1015 674L976 649Q958 636 958 615V565Q958 545 968 525L1150 168Q1172 127 1215 127Z" />
           </clipPath>

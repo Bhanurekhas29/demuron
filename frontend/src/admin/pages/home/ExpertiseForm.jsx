@@ -51,6 +51,7 @@ export default function ExpertiseForm({ canEdit, notify, onName }) {
               <textarea rows={3} value={s.description} maxLength={400} onChange={(e) => set('description', e.target.value)} />
             </Field>
           </div>
+          <div className="grid">{input('alt', 'Side photo description (alt text)', 150)}</div>
           <Show section={section} name="show_photo" label="Show the side photo" />
           <ImagePicker section={section} title="Side photo" hint="A tall photo, about 1100 × 1450." />
         </Card>
@@ -62,6 +63,8 @@ export default function ExpertiseForm({ canEdit, notify, onName }) {
                 <CardPhoto file={rowFiles[card.id]} path={card.image} onPick={(file) => pick(card.id, file)} />
                 <div className="control">
                   <input aria-label={`Card ${index + 1} name`} value={card.title} maxLength={40} onChange={(e) => change(index, { title: e.target.value })} />
+                  <input aria-label={`Card ${index + 1} short line`} placeholder="Short line" value={card.summary} maxLength={120} onChange={(e) => change(index, { summary: e.target.value })} />
+                  <input aria-label={`Card ${index + 1} image description`} placeholder="Image description (alt text)" value={card.alt} maxLength={150} onChange={(e) => change(index, { alt: e.target.value })} />
                   {(errors[`card_${index}`] || errors[`card_image_${index}`]) && (
                     <span className="form-error" role="alert">{errors[`card_${index}`] || errors[`card_image_${index}`]}</span>
                   )}
@@ -78,7 +81,7 @@ export default function ExpertiseForm({ canEdit, notify, onName }) {
             ))}
           </ul>
           <button type="button" className="btn btn-outline with-icon add-row" disabled={list.length >= 12}
-            onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, title: '', icon: 'gear', color: 'sky', image: null, visible: true }])}>
+            onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, title: '', summary: '', alt: '', icon: 'gear', color: 'sky', image: null, visible: true }])}>
             <Plus size={18} /> Add card
           </button>
         </Card>

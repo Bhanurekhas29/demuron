@@ -22,6 +22,8 @@ export default function HeroForm({ canEdit, notify }) {
         <Card title="Banner">
           <Show section={section} name="show_hero" label="Show the hero section" />
           <div className="grid">
+            {input('eyebrow', 'Line above the heading', 80)}
+            {input('alt', 'Image description (alt text)', 150, 'Describes the photo for search engines and screen readers.')}
             {input('title_one', 'Heading line 1', 60)}
             {input('highlight_one', 'Highlighted words 1', 60, 'Shown in light blue.')}
             {input('title_two', 'Heading line 2', 60)}

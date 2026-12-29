@@ -3,7 +3,7 @@
 .together-label { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .together-label::before { content: ''; flex: none; width: 40px; height: 3px; background: var(--color-accent); }
 .together h2 span { display: block; }
-.together h2 { max-width: 13em; margin: 1rem 0 0; color: var(--color-background); font-size: clamp(1.9rem, 3.3vw, 3.75rem); line-height: 1.17; text-wrap: balance; }
+.together h2 { max-width: 13em; margin: 1rem 0 0; color: var(--color-background); font-size: clamp(1.6rem, 2.7vw, 3rem); line-height: 1.17; text-wrap: balance; }
 .together h2 em { color: var(--color-secondary); font-style: normal; }
 .together-description { max-width: 36rem; margin: 1.5rem 0 0; font-size: clamp(1rem, 1.22vw, 1.4rem); line-height: 1.6; opacity: 0.8; }
 .together-buttons { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2.25rem; }

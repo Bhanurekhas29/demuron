@@ -52,10 +52,10 @@ $values = $settings + ['image' => $image];
 db()->prepare('REPLACE INTO about_settings (id, ' . implode(', ', array_keys($values)) . ') VALUES (1' . str_repeat(', ?', count($values)) . ')')
     ->execute(array_values($values));
 db()->exec('DELETE FROM about_points');
-$insert = db()->prepare('INSERT INTO about_points (label, icon, sort_order, visible) VALUES (?, ?, ?, ?)');
+$insert = db()->prepare('INSERT INTO about_points (label, summary, icon, sort_order, visible) VALUES (?, ?, ?, ?, ?)');
 foreach ($points as $i => $point) {
     $icon = in_array($point['icon'] ?? '', ABOUT_ICONS, true) ? $point['icon'] : 'team';
-    $insert->execute([text_value($point, 'label', 40), $icon, $i + 1, (int) !empty($point['visible'])]);
+    $insert->execute([text_value($point, 'label', 40), text_value($point, 'summary', 120), $icon, $i + 1, (int) !empty($point['visible'])]);
 }
 db()->commit();
 if ($image !== $old) {

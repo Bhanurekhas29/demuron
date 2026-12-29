@@ -2,7 +2,7 @@
 .about-page section { padding: 3.5rem 1.25rem; }
 .about-page ul { margin: 2.5rem 0 0; padding: 0; list-style: none; }
 .about-page p { line-height: 1.65; }
-.about-page h2 { margin: 0.75rem 0 0; color: var(--color-primary); font-size: clamp(1.8rem, 3.3vw, 3.7rem); line-height: 1.15; white-space: pre-line; text-wrap: balance; }
+.about-page h2 { margin: 0.75rem 0 0; color: var(--color-primary); font-size: clamp(1.6rem, 2.7vw, 3rem); line-height: 1.15; white-space: pre-line; text-wrap: balance; }
 .about-page h3 { margin: 0; color: var(--color-primary); font-size: clamp(1.15rem, 1.35vw, 1.5rem); line-height: 1.35; }
 .about-page .au-label { display: flex; align-items: center; gap: 0.75rem; margin: 0; color: var(--color-teal); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .au-circle { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary); color: var(--color-background); }
@@ -24,12 +24,12 @@
 .about-page .au-purpose { display: grid; padding: 0; }
 .au-purpose > div { display: flex; align-items: flex-start; gap: 1.25rem; padding: 2.5rem 1.25rem; }
 .au-purpose > div > span { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border: 2px solid var(--color-secondary); border-radius: 50%; color: var(--color-secondary); }
-.au-purpose h2 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.3rem, 1.4vw, 1.6rem); text-transform: uppercase; }
+.au-purpose h3 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.3rem, 1.4vw, 1.6rem); text-transform: uppercase; }
 .au-purpose p { margin: 0; font-size: clamp(1rem, 1.05vw, 1.18rem); }
 .au-purpose .vision { background: var(--color-primary); color: color-mix(in srgb, var(--color-background) 72%, var(--color-primary)); }
-.au-purpose .vision h2 { color: var(--color-background); }
+.au-purpose .vision h3 { color: var(--color-background); }
 .au-purpose .mission { background: var(--color-secondary); color: var(--color-text); }
-.au-purpose .mission h2 { color: var(--color-text); }
+.au-purpose .mission h3 { color: var(--color-text); }
 .au-purpose .mission > span { border-color: color-mix(in srgb, var(--color-background) 55%, var(--color-primary)); background: var(--color-primary); color: var(--color-background); }
 
 /* Values */
@@ -109,9 +109,16 @@
 .about-page .au-hero { color: var(--color-background); background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 85%, transparent), color-mix(in srgb, var(--color-primary) 55%, transparent)), var(--photo, none) 68% bottom / cover no-repeat var(--color-primary); }
 .about-page .au-hero .au-label { color: var(--color-secondary); }
 .au-hero .au-label::before { content: ''; width: 40px; height: 2px; background: currentColor; }
-.au-hero h1 { margin: 1.5rem 0 0; color: var(--color-background); font-size: clamp(2rem, 4.2vw, 4.7rem); line-height: 1.16; white-space: pre-line; }
+.au-hero h1 { margin: 1.5rem 0 0; color: var(--color-background); font-size: clamp(1.9rem, 3.7vw, 4.1rem); line-height: 1.16; white-space: pre-line; }
 .au-hero .au-hero-text { max-width: 44rem; margin: 1.75rem 0 0; font-size: clamp(1rem, 1.18vw, 1.35rem); }
 
 @media (min-width: 1024px) {
   .about-page .au-hero { min-height: 35vw; display: flex; flex-direction: column; justify-content: center; background: var(--photo, none) center 75% / cover no-repeat var(--color-primary); }
 }
+.au-commitment { scroll-margin-top: 90px; }
+.au-highlight { margin: 1rem 0 0; color: var(--color-secondary); font-size: clamp(1.05rem, 1.5vw, 1.5rem); font-weight: 700; line-height: 1.45; }
+.au-purpose .au-purpose-heading { grid-column: 1 / -1; margin: 0; padding: 2.5rem 1.25rem 1.25rem; font-size: clamp(1.7rem, 2.6vw, 2.8rem); text-align: center; }
+.au-process .au-description { max-width: 46rem; margin: 1rem auto 0; }
+.au-faq { text-align: center; }
+.au-faq .au-label { justify-content: center; }
+.au-faq .au-label::before, .au-faq .au-label::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }

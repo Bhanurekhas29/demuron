@@ -41,12 +41,13 @@ export default function Hero() {
 
   return (
     <section className="hero">
-      {s.image && <img className="hero-image" src={mediaUrl(s.image)} alt="" fetchPriority="high" />}
+      {s.image && <img className="hero-image" src={mediaUrl(s.image)} alt={s.alt} fetchPriority="high" />}
       <div className="hero-shade" />
       {s.show_corner && s.corner_text && <div className="hero-shape" aria-hidden="true" />}
 
       <div className="hero-body">
         <div className="hero-content">
+          {s.eyebrow && <p className="hero-eyebrow">{s.eyebrow}</p>}
           <h1>
             <span>{s.title_one} <em>{s.highlight_one}</em></span>
             <span>{s.title_two} <em>{s.highlight_two}</em></span>

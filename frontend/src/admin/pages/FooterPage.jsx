@@ -105,6 +105,7 @@ export default function FooterPage() {
                   <li key={item.id}>
                     <div className="control">
                       <input aria-label={`Service ${index + 1}`} value={item.label} maxLength={80} onChange={(e) => change('services', index, { label: e.target.value })} />
+                      <input aria-label={`Service ${index + 1} link`} placeholder="Link, such as /services" value={item.link} maxLength={255} onChange={(e) => change('services', index, { link: e.target.value })} />
                       {rowError(`service_${index}`)}
                     </div>
                     <label className="check">
@@ -115,7 +116,7 @@ export default function FooterPage() {
                   </li>
                 ))}
               </ul>
-              <button type="button" className="btn btn-outline with-icon add-row" onClick={() => add('services', { label: '', visible: true })}><Plus size={18} /> Add service</button>
+              <button type="button" className="btn btn-outline with-icon add-row" onClick={() => add('services', { label: '', link: '/services', visible: true })}><Plus size={18} /> Add service</button>
             </Card>
           )}
 

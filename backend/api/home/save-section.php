@@ -40,7 +40,7 @@ foreach (['button', 'button2'] as $button) {
 }
 $fileFor = fn(array $card) => $_FILES['card_' . ($card['id'] ?? '')] ?? null;
 foreach ($cards as $i => $card) {
-    if (text_value($card, 'title', 80) === '') $errors["card_$i"] = 'Enter a name';
+    if (text_value($card, 'title', $config['row_fields']['title']) === '') $errors["card_$i"] = 'Enter a name';
     if (($file = $fileFor($card)) && ($error = image_error($file))) $errors["card_image_$i"] = $error;
 }
 if (isset($_FILES['image']) && ($error = image_error($_FILES['image']))) $errors['image'] = $error;

@@ -8,6 +8,7 @@ function brand_settings(): array
         'header_logo' => $row['header_logo'] ?? null,
         'footer_logo' => $row['footer_logo'] ?? null,
         'favicon' => $row['favicon'] ?? null,
+        'logo_alt' => $row['logo_alt'] ?? '',
         'credit_enabled' => (bool) ($row['credit_enabled'] ?? false),
         'credit_company' => $row['credit_company'] ?? '',
         'credit_link' => $row['credit_link'] ?? '',

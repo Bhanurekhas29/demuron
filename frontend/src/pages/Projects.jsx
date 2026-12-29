@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Building2, Hammer, Sofa } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import usePageMeta from '../hooks/usePageMeta.js';
+import { Building2, Hammer, Sofa, Users } from 'lucide-react';
 import { useSite } from '../config/SiteContext.jsx';
 import { apiRequest } from '../services/api.js';
 import { mediaUrl } from '../config/api.js';
-import { Button, photo } from './AboutUs.jsx';
+import { Button, Questions, photo } from './AboutUs.jsx';
 import './projects.css';
 
 // All groups are on one long page; each tab jumps to its first group.
 const TABS = [
-  { field: 'tab1', label: 'Property Maintenance', Icon: Building2, groups: ['residential', 'facilities'] },
+  { field: 'tab1', label: 'Property Maintenance', Icon: Building2, groups: ['residential'] },
+  { field: 'tab4', label: 'Facilities Management', Icon: Users, groups: ['facilities'] },
   { field: 'tab2', label: 'Civil Construction', Icon: Hammer, groups: ['civil'] },
   { field: 'tab3', label: 'Interior Fit-Out', Icon: Sofa, groups: ['interior'] },
 ];
@@ -17,6 +20,7 @@ function Hero({ data: { settings: s } }) {
   return (
     <section className="au-hero pj-hero" style={photo(s.image)}>
       <p className="au-label">{s.label}</p>
+      {s.alt && <span className="visually-hidden" role="img" aria-label={s.alt} />}
       <h1>{s.title} <em>{s.highlight}</em></h1>
       {s.description && <p className="au-hero-text">{s.description}</p>}
     </section>
@@ -32,9 +36,10 @@ function Group({ name, data: { settings: s, cards } }) {
         <ul>
           {cards.map((card) => (
             <li key={card.id}>
-              {card.image && <img src={mediaUrl(card.image)} alt={card.title} loading="lazy" />}
+              {card.image && <img src={mediaUrl(card.image)} alt={card.alt || card.title} loading="lazy" />}
               <div>
                 <h3>{card.title}</h3>
+                {card.intro && <p className="intro">{card.intro}</p>}
                 {card.summary.split('\n').filter(Boolean).map((line) => (
                   <p key={line} className={name === 'civil' && !line.startsWith('Client') ? 'scope' : 'detail'}>{line}</p>
                 ))}
@@ -71,12 +76,18 @@ export default function Projects() {
   const { name } = useSite();
   const [sections, setSections] = useState({});
   const [chosen, setChosen] = useState('tab1');
-  useEffect(() => {
-    document.title = `Projects | ${name}`;
-  }, [name]);
+  usePageMeta('projects', `Projects | ${name}`, name);
   useEffect(() => {
     apiRequest('public/page.php?page=projects').then((result) => setSections(result.sections)).catch(() => setSections({}));
   }, []);
+
+  // Links such as /projects#projects-civil arrive before the content does
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash || !sections.hero) return undefined;
+    const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' }), 300);
+    return () => clearTimeout(timer);
+  }, [hash, sections]);
 
   // Underline the tab of the part being read
   useEffect(() => {
@@ -127,6 +138,7 @@ export default function Projects() {
       )}
       {TABS.flatMap((tab) => tab.groups).map((group) => sections[group] && <Group key={group} name={group} data={sections[group]} />)}
       </div>
+      {sections.faq && <Questions data={sections.faq} />}
       {sections.connect && <Connect data={sections.connect} />}
     </div>
   );

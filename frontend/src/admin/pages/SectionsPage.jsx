@@ -5,10 +5,10 @@ import TabIcon from '../components/TabIcon.jsx';
 import PageSectionForm from './PageSectionForm.jsx';
 
 const PAGES = {
-  'contact-us': { title: 'Contact Us', tabs: [['hero', 'Hero'], ['form', 'Get in Touch'], ['location', 'Our Location'], ['connect', 'Connect Banner']] },
-  projects: { title: 'Projects', tabs: [['hero', 'Hero'], ['residential', 'Property Maintenance'], ['facilities', 'Facilities & Manpower'], ['civil', 'Civil Construction'], ['interior', 'Interior Fit-Out'], ['connect', 'Connect Banner']] },
-  'about-us': { title: 'About Us', tabs: [['hero', 'Hero'], ['who', 'Who We Are'], ['purpose', 'Vision & Mission'], ['values', 'What Defines Us'], ['process', 'How We Work'], ['commitment', 'Our Commitment'], ['connect', 'Connect Banner']] },
-  services: { title: 'Services', tabs: [['hero', 'Hero'], ['core', 'Core Services'], ['capabilities', 'Capabilities'], ['promise', 'Our Commitment'], ['connect', 'Connect Banner']] },
+  'contact-us': { title: 'Contact Us', tabs: [['hero', 'Hero'], ['form', 'Get in Touch'], ['steps', 'What Happens Next'], ['location', 'Our Location'], ['faq', 'FAQ'], ['connect', 'Connect Banner']] },
+  projects: { title: 'Projects', tabs: [['hero', 'Hero'], ['residential', 'Property Maintenance'], ['facilities', 'Facilities & Manpower'], ['civil', 'Civil Construction'], ['interior', 'Interior Fit-Out'], ['faq', 'FAQ'], ['connect', 'Connect Banner']] },
+  'about-us': { title: 'About Us', tabs: [['hero', 'Hero'], ['who', 'Who We Are'], ['purpose', 'Vision & Mission'], ['values', 'What Defines Us'], ['process', 'How We Work'], ['commitment', 'Our Commitment'], ['faq', 'FAQ'], ['connect', 'Connect Banner']] },
+  services: { title: 'Services', tabs: [['hero', 'Hero'], ['core', 'Core Services'], ['capabilities', 'Capabilities'], ['properties', 'Properties'], ['process', 'Enquiry Steps'], ['featured', 'Featured Projects'], ['promise', 'Our Commitment'], ['faq', 'FAQ'], ['connect', 'Connect Banner']] },
 };
 
 // One left-side tab per section. All stay mounted so unsaved edits are not lost.

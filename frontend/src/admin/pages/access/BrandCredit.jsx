@@ -77,7 +77,7 @@ export default function BrandCredit() {
   const submit = async (event) => {
     event.preventDefault();
     const form = new FormData();
-    for (const name of ['website_name', 'slogan', 'credit_company', 'credit_link']) form.append(name, values[name]);
+    for (const name of ['website_name', 'slogan', 'logo_alt', 'credit_company', 'credit_link']) form.append(name, values[name]);
     form.append('credit_enabled', values.credit_enabled ? '1' : '0');
     Object.entries(files).forEach(([key, file]) => file && form.append(key, file));
     Object.entries(removed).forEach(([key, on]) => on && form.append(`remove_${key}`, '1'));
@@ -107,6 +107,9 @@ export default function BrandCredit() {
           </Field>
           <Field label="Slogan" help="A short line shown under the website name.">
             <input value={values.slogan} maxLength={150} onChange={(e) => set('slogan', e.target.value)} />
+          </Field>
+          <Field label="Logo description (alt text)" help="Describes the header logo for search engines and screen readers.">
+            <input value={values.logo_alt} maxLength={150} onChange={(e) => set('logo_alt', e.target.value)} />
           </Field>
         </div>
         <div className="uploads">

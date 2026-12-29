@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { BrickWall, Fan, Hammer, HardHat, Settings, Snowflake, Wrench, Zap } from 'lucide-react';
 import { apiRequest } from '../services/api.js';
 import { mediaUrl } from '../config/api.js';
@@ -12,7 +13,7 @@ function TradeCard({ card, number }) {
   const Icon = ICONS[card.icon] ?? Settings;
   return (
     <li className={`trade ${card.color}`}>
-      <svg viewBox="-3 -3 408 260" aria-hidden="true">
+      <svg viewBox="-3 -3 408 260" role="img" aria-label={card.alt || card.title}>
         <clipPath id={clip}>
           <path d="M67 7H386Q396 7 394 16L349 239Q347 247 338 247H18Q7 247 9 237L54 16Q56 7 67 7Z" />
         </clipPath>
@@ -23,7 +24,10 @@ function TradeCard({ card, number }) {
       </svg>
       <span className="trade-number">{String(number).padStart(2, '0')}</span>
       <span className="trade-icon"><Icon aria-hidden="true" /></span>
-      <h3>{card.title}</h3>
+      <div className="trade-text">
+        <h3>{card.title}</h3>
+        {card.summary && <p>{card.summary}</p>}
+      </div>
     </li>
   );
 }
@@ -34,11 +38,19 @@ export default function Expertise() {
     apiRequest('public/expertise.php').then((result) => setExpertise(result.expertise)).catch(() => setExpertise(null));
   }, []);
 
+  // The footer links straight to the technicians, which load after the page does
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (hash !== '#technical-expertise' || !expertise) return undefined;
+    const timer = setTimeout(() => document.getElementById('technical-expertise')?.scrollIntoView({ behavior: 'instant' }), 700);
+    return () => clearTimeout(timer);
+  }, [hash, key, expertise]);
+
   if (!expertise) return null;
   const s = expertise.settings;
 
   return (
-    <section className={s.image ? 'expertise' : 'expertise no-photo'}>
+    <section id="technical-expertise" className={s.image ? 'expertise' : 'expertise no-photo'}>
       <div className="expertise-body">
         <p className="expertise-label">{s.label}</p>
         <h2><span>{s.title}</span><em>{s.highlight}</em></h2>
@@ -49,7 +61,7 @@ export default function Expertise() {
           </ul>
         )}
       </div>
-      {s.image && <img className="expertise-photo" src={mediaUrl(s.image)} alt="" loading="lazy" />}
+      {s.image && <img className="expertise-photo" src={mediaUrl(s.image)} alt={s.alt} loading="lazy" />}
     </section>
   );
 }

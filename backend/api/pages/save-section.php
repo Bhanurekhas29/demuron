@@ -39,7 +39,11 @@ foreach (['button', 'button2'] as $button) {
     if (($shown || $link !== '') && !is_valid_link($link)) $errors["{$button}_link"] = 'Use a page such as /services, or a full https:// link';
 }
 foreach ($cards as $i => $card) {
-    if (text_value($card, 'title', 80) === '') $errors["card_$i"] = 'Enter a name';
+    if (text_value($card, 'title', $config['card_title'] ?? 80) === '') $errors["card_$i"] = 'Enter a name';
+    $link = text_value($card, 'button_link', 255);
+    if ((text_value($card, 'button_label', 40) !== '' || $link !== '') && !is_valid_link($link)) {
+        $errors["card_$i"] = 'For the button link use a page such as /services, or a full https:// link';
+    }
     $file = $_FILES['card_' . ($card['id'] ?? '')] ?? null;
     if ($file && ($error = image_error($file))) $errors["card_image_$i"] = $error;
 }
@@ -76,7 +80,7 @@ db()->prepare('REPLACE INTO page_sections (page, name, data) VALUES (?, ?, ?)')
     ->execute([$page, $name, json_encode($settings, JSON_UNESCAPED_UNICODE)]);
 if ($config['cards']) {
     db()->prepare('DELETE FROM page_cards WHERE page = ? AND section = ?')->execute([$page, $name]);
-    $insert = db()->prepare('INSERT INTO page_cards (page, section, title, summary, icon, color, image, anchor, sort_order, visible, featured) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $insert = db()->prepare('INSERT INTO page_cards (page, section, title, summary, icon, color, image, anchor, sort_order, visible, featured, alt, intro, button_label, button_link) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($cards as $i => $card) {
         // A new picture, or the one this card already had
         $file = $_FILES['card_' . ($card['id'] ?? '')] ?? null;
@@ -85,8 +89,9 @@ if ($config['cards']) {
         // The anchor lets other pages link straight to this card
         $anchor = text_value($card, 'anchor', 60) ?: text_value($card, 'title', 60);
         $anchor = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($anchor)), '-');
-        $insert->execute([$page, $name, text_value($card, 'title', 80), str_replace("\r\n", "\n", text_value($card, 'summary', 1200)),
-            text_value($card, 'icon', 20), text_value($card, 'color', 10), $picture, $anchor, $i + 1, (int) !empty($card['visible']), (int) !empty($card['featured'])]);
+        $insert->execute([$page, $name, text_value($card, 'title', $config['card_title'] ?? 80), str_replace("\r\n", "\n", text_value($card, 'summary', 1200)),
+            text_value($card, 'icon', 20), text_value($card, 'color', 10), $picture, $anchor, $i + 1, (int) !empty($card['visible']), (int) !empty($card['featured']), text_value($card, 'alt', 150),
+            text_value($card, 'intro', 300), text_value($card, 'button_label', 40), text_value($card, 'button_link', 255)]);
     }
 }
 db()->commit();

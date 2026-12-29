@@ -1,7 +1,7 @@
 <?php
 const HERO_FIELDS = [
     'title_one' => 60, 'highlight_one' => 60, 'title_two' => 60, 'highlight_two' => 60, 'description' => 400,
-    'corner_text' => 150, 'button_one_label' => 40, 'button_one_link' => 255,
+    'eyebrow' => 80, 'alt' => 150, 'corner_text' => 150, 'button_one_label' => 40, 'button_one_link' => 255,
     'button_two_label' => 40, 'button_two_link' => 255,
 ];
 const HERO_TOGGLES = ['show_hero', 'show_button_one', 'show_button_two', 'show_corner', 'show_strip'];

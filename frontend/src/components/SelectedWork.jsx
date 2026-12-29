@@ -19,7 +19,7 @@ export default function SelectedWork() {
         <ul className="work-cards">
           {section.cards.map((card) => (
             <li key={card.id}>
-              {card.image && <img src={mediaUrl(card.image)} alt={card.title} loading="lazy" />}
+              {card.image && <img src={mediaUrl(card.image)} alt={card.alt || card.title} loading="lazy" />}
               <div>
                 <h3>{card.title}</h3>
                 <p>{card.category}</p>

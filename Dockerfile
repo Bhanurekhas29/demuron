@@ -28,6 +28,7 @@ COPY --from=web /app/dist /var/www/html
 COPY deploy/htaccess /var/www/html/.htaccess
 COPY deploy/setup-database.php /var/www/setup-database.php
 COPY deploy/deploy.sql /var/www/deploy.sql
+COPY backend/database/update_part7a.sql backend/database/update_part7b.sql backend/database/update_part7c.sql backend/database/update_part7d.sql backend/database/update_part7e.sql /var/www/
 COPY deploy/start.sh /usr/local/bin/start-site
 RUN chown -R www-data:www-data /var/www/html/media && chmod +x /usr/local/bin/start-site
 CMD ["start-site"]

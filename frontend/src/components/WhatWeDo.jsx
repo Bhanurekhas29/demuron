@@ -20,6 +20,7 @@ export default function WhatWeDo() {
     <section className="what">
       <p className="what-label">{s.label}</p>
       <h2>{s.title} <em>{s.highlight}</em></h2>
+      {s.description && <p className="what-intro">{s.description}</p>}
       {section.cards.length > 0 && (
         <ul className="what-cards">
           {section.cards.map((card) => {
@@ -28,7 +29,7 @@ export default function WhatWeDo() {
             const label = `Read more about ${card.title}`;
             return (
               <li key={card.id} className="what-card">
-                {card.image && <img src={mediaUrl(card.image)} alt="" loading="lazy" />}
+                {card.image && <img src={mediaUrl(card.image)} alt={card.alt || card.title} loading="lazy" />}
                 <div className="what-body">
                   <span className="what-icon"><Icon size={38} aria-hidden="true" /></span>
                   <div className="what-text">

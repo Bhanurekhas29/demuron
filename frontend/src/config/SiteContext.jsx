@@ -15,6 +15,7 @@ function merge(saved) {
     displayName: name.toUpperCase(),
     tagline: saved ? saved.slogan : brand.tagline,
     logos: { company: logo, website: logo },
+    logoAlt: saved?.logo_alt || '',
     favicon: saved?.favicon ? mediaUrl(saved.favicon) : brand.logos.website,
     footerLogo: saved?.footer_logo ? mediaUrl(saved.footer_logo) : logo,
     credit: saved?.credit_enabled && saved.credit_company ? { company: saved.credit_company, link: saved.credit_link } : null,

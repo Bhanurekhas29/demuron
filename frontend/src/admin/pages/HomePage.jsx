@@ -23,7 +23,7 @@ export default function HomePage() {
   const [ctaName, setCtaName] = useState("Let's Build Together");
 
   if (!canSee) return <Navigate to="/admin/dashboard" replace />;
-  const tabs = [['hero', 'Hero'], ['about', aboutName], ['expertise', expertiseName], ['whatwedo', whatName], ['advantage', advantageName], ['work', workName], ['clients', 'Our Clients'], ['cta', ctaName]];
+  const tabs = [['hero', 'Hero'], ['about', aboutName], ['expertise', expertiseName], ['whatwedo', whatName], ['property', 'Property Types'], ['capability', 'Capabilities'], ['advantage', advantageName], ['work', workName], ['clients', 'Our Clients'], ['faq', 'FAQ'], ['cta', ctaName]];
 
   return (
     <>
@@ -39,9 +39,12 @@ export default function HomePage() {
           <div hidden={tab !== 'about'}><WhoWeAreForm canEdit={canEdit} notify={notify} onName={setAboutName} /></div>
           <div hidden={tab !== 'expertise'}><ExpertiseForm canEdit={canEdit} notify={notify} onName={setExpertiseName} /></div>
           <div hidden={tab !== 'whatwedo'}><WhatWeDoForm canEdit={canEdit} notify={notify} onName={setWhatName} /></div>
+          <div hidden={tab !== 'property'}><CardSectionForm name="property" canEdit={canEdit} notify={notify} /></div>
+          <div hidden={tab !== 'capability'}><CardSectionForm name="capability" canEdit={canEdit} notify={notify} /></div>
           <div hidden={tab !== 'advantage'}><AdvantageForm canEdit={canEdit} notify={notify} onName={setAdvantageName} /></div>
           <div hidden={tab !== 'work'}><CardSectionForm name="work" canEdit={canEdit} notify={notify} onName={setWorkName} /></div>
           <div hidden={tab !== 'clients'}><CardSectionForm name="clients" canEdit={canEdit} notify={notify} /></div>
+          <div hidden={tab !== 'faq'}><CardSectionForm name="faq" canEdit={canEdit} notify={notify} /></div>
           <div hidden={tab !== 'cta'}><CardSectionForm name="cta" canEdit={canEdit} notify={notify} onName={setCtaName} /></div>
         </div>
       </div>

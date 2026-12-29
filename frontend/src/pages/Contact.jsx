@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import usePageMeta from '../hooks/usePageMeta.js';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Building, Building2, Mail, MapPin, Navigation, Phone, Send, SquarePen, User, X } from 'lucide-react';
+import { Building, Building2, Clock, Mail, MapPin, Navigation, Phone, Send, SquarePen, User, X } from 'lucide-react';
 import { useSite } from '../config/SiteContext.jsx';
 import { apiRequest } from '../services/api.js';
 import { Button, photo } from './AboutUs.jsx';
+import { Steps, Questions } from './Services.jsx';
 import './contact.css';
 
 // A heading's final full stop is shown in orange
@@ -11,35 +13,44 @@ function Dotted({ text }) {
   return text.endsWith('.') ? <>{text.slice(0, -1)}<b>.</b></> : text;
 }
 
-function Hero({ data: { settings: s } }) {
+function Hero({ data: { settings: s }, contact }) {
+  const phone = contact?.phone?.replace(/[^+\d]/g, '');
   return (
     <section className="au-hero ct-hero" style={photo(s.image)}>
       <p className="au-label">{s.label}</p>
       <h1><span>{s.title}</span> <em>{s.highlight}</em> <span><Dotted text={s.title_end} /></span></h1>
+      {s.alt && <span className="visually-hidden" role="img" aria-label={s.alt} />}
       {s.description && <p className="au-hero-text">{s.description}</p>}
+      {(s.show_button || (s.show_call && phone)) && (
+        <div className="au-buttons">
+          {s.show_button && s.button_label && <Button label={s.button_label} link="/contact-us#enquiry" className="primary" />}
+          {s.show_call && s.call_label && phone && <a className="outline" href={`tel:${phone}`}>{s.call_label}</a>}
+        </div>
+      )}
     </section>
   );
 }
 
 // The same rules are checked again by the server
 const RULES = {
-  full_name: (v) => (/^[\p{L}\p{M} .'’-]{2,100}$/u.test(v) ? '' : 'Please enter your full name.'),
-  company_name: (v) => (v.length >= 2 && v.length <= 120 ? '' : 'Please enter your company name.'),
+  full_name: (v) => (/^[\p{L}\p{M} .'’-]{2,100}$/u.test(v) ? '' : 'Please enter your name.'),
+  company_name: (v) => (!v || (v.length >= 2 && v.length <= 120) ? '' : 'Please enter your company name.'),
   email: (v) => (v.length <= 190 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : 'Please enter a valid email address.'),
   phone: (v) => {
     const digits = v.replace(/\D/g, '').length;
     return /^\+?[\d\s()-]{7,30}$/.test(v) && digits >= 7 && digits <= 15 ? '' : 'Please enter a valid phone number.';
   },
-  service: (v) => (v ? '' : 'Please select a service.'),
+  service: (v) => (v ? '' : 'Please choose a service.'),
   project_location: (v) => (v.length >= 2 && v.length <= 120 ? '' : 'Please enter the project location.'),
   message: (v) => {
     if (v.length > 2000) return 'Please keep the message under 2000 characters.';
+    if (!v) return 'Please add a short message.';
     return v.length >= 10 ? '' : 'Please write at least 10 characters.';
   },
 };
 const FIELDS = [
   { name: 'full_name', key: 'name', Icon: User, max: 100, autoComplete: 'name' },
-  { name: 'company_name', key: 'company', Icon: Building2, max: 120, autoComplete: 'organization' },
+  { name: 'company_name', key: 'company', optional: true, Icon: Building2, max: 120, autoComplete: 'organization' },
   { name: 'email', key: 'email', Icon: Mail, max: 190, type: 'email', autoComplete: 'email' },
   { name: 'phone', key: 'phone', Icon: Phone, max: 30, type: 'tel', autoComplete: 'tel' },
   { name: 'service', key: 'service' },
@@ -124,7 +135,9 @@ function EnquiryForm({ settings: s, options }) {
       setResult({ ok: true, text: reply.message });
     } catch (error) {
       showErrors(error.errors ?? {});
-      setResult({ ok: false, text: error.message });
+      // Field mistakes and the hourly limit explain themselves
+      const plain = !Object.keys(error.errors ?? {}).length && error.status !== 429;
+      setResult({ ok: false, text: (plain && s.failure_message) || error.message });
     } finally {
       setSending(false);
     }
@@ -140,14 +153,14 @@ function EnquiryForm({ settings: s, options }) {
           <p>{s.form_text}</p>
         </div>
       </header>
-      {FIELDS.map(({ name, key, Icon, max, type = 'text', autoComplete }) => {
+      {FIELDS.map(({ name, key, Icon, max, type = 'text', autoComplete, optional }) => {
         const props = {
-          id: `ct-${name}`, name, value: values[name], required: true, onChange: (e) => change(name, e.target.value),
+          id: `ct-${name}`, name, value: values[name], required: !optional, onChange: (e) => change(name, e.target.value),
           'aria-invalid': Boolean(errors[name]), 'aria-describedby': errors[name] ? `ct-${name}-error` : undefined,
         };
         return (
           <div key={name} className={name === 'message' ? 'ct-field wide' : 'ct-field'}>
-            <label htmlFor={props.id}>{s[`${key}_label`]} <i aria-hidden="true">*</i></label>
+            <label htmlFor={props.id}>{s[`${key}_label`]} {!optional && <i aria-hidden="true">*</i>}</label>
             <div className="ct-control">
               {Icon && <Icon size={18} aria-hidden="true" />}
               {name === 'service' && (
@@ -168,6 +181,7 @@ function EnquiryForm({ settings: s, options }) {
       <div className="wide">
         <button type="submit" disabled={sending}>{sending ? 'Sending…' : s.button_label} <Send size={18} aria-hidden="true" /></button>
         {result && !result.ok && <p className="ct-result" role="alert">{result.text}</p>}
+        {s.privacy_note && <p className="ct-privacy">{s.privacy_note}</p>}
       </div>
     </form>
     {result?.ok && <SentPopup message={result.text} onClose={() => setResult(null)} />}
@@ -181,6 +195,7 @@ function Touch({ data: { settings: s, cards }, contact }) {
     s.show_phone && c.phone && ['Phone Number', Phone, <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a>],
     s.show_email && c.email && ['Email Address', Mail, <a href={`mailto:${c.email}?subject=${encodeURIComponent(c.email_subject)}&body=${encodeURIComponent(c.email_body)}`}>{c.email}</a>],
     s.show_address && c.address_main && ['Office Address', Building, <>{c.address_main}<br />{c.address_area}<br />{c.address_details}</>],
+    s.hours && [s.hours_label, Clock, s.hours],
   ].filter(Boolean);
   return (
     <section className="ct-touch" id="enquiry">
@@ -222,7 +237,7 @@ function Office({ data: { settings: s }, contact }) {
       </div>
       {map && (
         <div className="ct-map">
-          <iframe title="Map showing our office" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(s.map_query)}&output=embed`} />
+          <iframe title={s.map_title || 'Map showing our office'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(s.map_query)}&output=embed`} />
         </div>
       )}
     </section>
@@ -236,6 +251,7 @@ function Connect({ data: { settings: s } }) {
         <p className="au-label">{s.label}</p>
         <h2>{s.title}<span><em>{s.highlight}</em> <Dotted text={s.title_end} /></span></h2>
         {s.description && <p>{s.description}</p>}
+        {s.alt && <span className="visually-hidden" role="img" aria-label={s.alt} />}
         <div className="au-buttons">
           {s.show_button && <Button label={s.button_label} link={s.button_link} className="outline" />}
         </div>
@@ -249,9 +265,7 @@ export default function Contact() {
   const { hash, key } = useLocation();
   const [sections, setSections] = useState({});
   const [contact, setContact] = useState(null);
-  useEffect(() => {
-    document.title = `Contact Us | ${name}`;
-  }, [name]);
+  usePageMeta('contact-us', `Contact Us | ${name}`, name);
   useEffect(() => {
     apiRequest('public/page.php?page=contact-us').then((result) => setSections(result.sections)).catch(() => setSections({}));
     apiRequest('public/footer.php').then((result) => setContact(result.footer.settings)).catch(() => setContact(null));
@@ -263,9 +277,11 @@ export default function Contact() {
 
   return (
     <div className="about-page contact-page">
-      {sections.hero && <Hero data={sections.hero} />}
+      {sections.hero && <Hero data={sections.hero} contact={contact} />}
       {sections.form && <Touch data={sections.form} contact={contact} />}
+      {sections.steps && <Steps data={sections.steps} />}
       {sections.location && <Office data={sections.location} contact={contact} />}
+      {sections.faq && <Questions data={sections.faq} />}
       {sections.connect && <Connect data={sections.connect} />}
     </div>
   );

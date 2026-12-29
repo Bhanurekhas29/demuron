@@ -39,7 +39,7 @@ export default function SiteFooter() {
         {(s.show_about || data.social.length > 0) && <div className="footer-about">
           {s.show_about && <>
           <Link to="/" className="footer-brand">
-            <img src={brand.footerLogo} alt="" width="110" height="110" />
+            <img src={brand.footerLogo} alt={`${brand.name} logo`} width="110" height="110" />
             <span>{brand.displayName}</span>
           </Link>
           <p>{s.description}</p>
@@ -74,7 +74,7 @@ export default function SiteFooter() {
             <ul>
               {data.services.map((item) => (
                 <li key={item.id}>
-                  <Link to="/services" className="footer-link"><ChevronRight size={16} aria-hidden="true" /> {item.label}</Link>
+                  <Link to={item.link || '/services'} className="footer-link"><ChevronRight size={16} aria-hidden="true" /> {item.label}</Link>
                 </li>
               ))}
             </ul>

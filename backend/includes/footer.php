@@ -18,7 +18,7 @@ function footer_data(): array
     foreach (FOOTER_TOGGLES as $toggle) {
         $settings[$toggle] = (bool) ($row[$toggle] ?? true);
     }
-    $services = db()->query('SELECT id, label, visible FROM footer_services ORDER BY sort_order, id')->fetchAll();
+    $services = db()->query('SELECT id, label, link, visible FROM footer_services ORDER BY sort_order, id')->fetchAll();
     foreach ($services as &$service) {
         $service['visible'] = (bool) $service['visible'];
     }

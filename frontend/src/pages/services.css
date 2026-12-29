@@ -15,7 +15,7 @@
 .sv-core > .sv-description { color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); }
 .sv-core article { display: grid; margin-top: 2.5rem; overflow: hidden; scroll-margin-top: 100px; border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); border-right: 5px solid var(--color-secondary); border-radius: 16px; text-align: left; box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 6%, transparent); }
 .sv-core article img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
-.sv-core article div { align-self: center; padding: 2rem 1.25rem; }
+.sv-core article > div { align-self: center; padding: 2rem 1.25rem; }
 .sv-core strong { display: flex; align-items: center; gap: 1rem; color: var(--color-accent); font-size: clamp(2rem, 2.5vw, 2.8rem); }
 .sv-core strong::after { content: ''; width: 40px; height: 2px; background: currentColor; }
 .about-page .sv-core h3 { margin-top: 1.25rem; font-size: clamp(1.15rem, 1.4vw, 1.6rem); text-transform: uppercase; }
@@ -54,7 +54,7 @@
 }
 @media (min-width: 900px) {
   .sv-core article { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 21vw; }
-  .sv-core article div { padding: 2rem 3vw; }
+  .sv-core article > div { padding: 2rem 3vw; }
   .sv-core article img { height: 0; min-height: 100%; }
   .sv-core article:nth-of-type(even) { border-right-width: 1px; border-left: 5px solid var(--color-secondary); }
   .sv-core article:nth-of-type(even) img { order: 2; }
@@ -68,4 +68,46 @@
   .about-page .sv-promise { padding-right: 5.6vw; padding-bottom: 0.5rem; padding-left: 5.6vw; }
   .about-page .sv-connect { padding-top: 0.5rem; padding-right: 1.7vw; padding-left: 1.7vw; }
   .sv-connect > div { padding: 4.5vw 2vw; }
+}
+.sv-capabilities { scroll-margin-top: 90px; }
+
+.sv-core .sv-intro { margin: 1rem 0 0; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); line-height: 1.65; }
+.about-page .sv-core .au-buttons { margin-top: 1.5rem; }
+
+/* Capability descriptions: under the title on phones, on hover or focus where there is a mouse */
+.sv-capabilities li p { margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+@media (hover: hover) and (min-width: 900px) {
+  .sv-capabilities li p { max-height: 0; margin: 0; overflow: hidden; opacity: 0; transition: max-height 0.35s, opacity 0.35s, margin 0.35s; }
+  .sv-capabilities li:is(:hover, :focus-visible) p { max-height: 11rem; margin-top: 0.5rem; opacity: 1; }
+}
+
+/* Properties, enquiry steps, featured projects and questions */
+.about-page .sv-new { text-align: center; }
+.sv-properties, .sv-featured { background: color-mix(in srgb, var(--color-primary) 5%, var(--color-background)); }
+.about-page .sv-kicker { margin: 0; color: var(--color-accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sv-new h2 em { color: var(--color-secondary); font-style: normal; }
+.about-page .sv-lead { max-width: 46rem; margin: 1rem auto 0; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); }
+.about-page .sv-new > ul { display: grid; gap: 1rem; margin-top: 2.25rem; text-align: left; }
+.sv-new > ul > li { overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent); border-radius: 14px; background: var(--color-background); }
+.sv-new li img { display: block; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; }
+.sv-new li > div { padding: 1rem 1.1rem 1.25rem; }
+.about-page .sv-new li h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.sv-new li p { margin: 0.5rem 0 0; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); font-size: 0.95rem; line-height: 1.6; }
+.sv-new li a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--color-accent); font-weight: 700; text-decoration: none; }
+.sv-new li a:hover svg { translate: 4px 0; }
+.sv-steps { background: var(--color-primary); }
+.about-page .sv-steps h2 { color: var(--color-background); }
+.about-page .sv-steps h2 em { color: var(--color-secondary); }
+.sv-steps > ul > li { padding: 1.25rem; }
+.sv-steps li strong { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem; border-radius: 50%; background: var(--color-primary); color: var(--color-background); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sv-new > ul > li { transition: translate 0.25s, box-shadow 0.25s; }
+  .sv-new > ul > li:hover { translate: 0 -6px; box-shadow: 0 16px 30px color-mix(in srgb, var(--color-primary) 18%, transparent); }
+}
+@media (min-width: 640px) {
+  .about-page .sv-new > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .about-page .sv-new > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-page .sv-featured > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

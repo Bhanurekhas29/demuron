@@ -5,7 +5,7 @@
 .about-page .ct-hero .au-label { color: var(--ct-teal); }
 .about-page .ct-hero .au-label::before { display: none; }
 .ct-hero .au-label::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }
-.about-page .ct-hero h1 { font-size: clamp(2.4rem, 5.2vw, 6rem); line-height: 1.1; }
+.about-page .ct-hero h1 { font-size: clamp(2.1rem, 4vw, 4.4rem); line-height: 1.1; }
 .ct-hero h1 > * { display: block; }
 .ct-hero h1 em { color: var(--ct-teal); font-style: normal; }
 .about-page .ct-hero .au-hero-text { max-width: 33rem; }
@@ -15,7 +15,7 @@
 .ct-touch { display: grid; gap: 2rem; padding: 3rem 1rem; background: var(--color-tint); scroll-margin-top: 90px; }
 .ct-touch > div, .ct-form { min-width: 0; }
 .ct-kicker { margin: 0; color: var(--color-accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.about-page .ct-touch h2 { margin: 0.75rem 0 0; color: var(--color-primary); font-size: clamp(2rem, 2.7vw, 3.1rem); white-space: pre-line; }
+.about-page .ct-touch h2 { margin: 0.75rem 0 0; color: var(--color-primary); font-size: clamp(1.7rem, 2.4vw, 2.7rem); white-space: pre-line; }
 .ct-touch h2 em, .ct-office h2 em { color: var(--color-accent); font-style: normal; }
 .ct-touch h2::after { content: ''; display: block; width: 40px; height: 2px; margin-top: 1.25rem; background: var(--color-accent); }
 .ct-touch .ct-intro { margin: 1.25rem 0 1.75rem; line-height: 1.6; opacity: 0.8; }
@@ -53,7 +53,7 @@
 .about-page .ct-office .au-label { color: var(--ct-teal); }
 .about-page .ct-office .au-label::before { display: none; }
 .ct-office .au-label::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }
-.about-page .ct-office h2 { color: var(--color-background); font-size: clamp(2rem, 2.7vw, 3.1rem); }
+.about-page .ct-office h2 { color: var(--color-background); font-size: clamp(1.7rem, 2.4vw, 2.7rem); }
 .ct-office h2 em { color: var(--ct-teal); }
 .ct-office .ct-intro { opacity: 0.85; }
 .ct-address { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-background) 16%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--color-background) 7%, transparent); line-height: 1.7; }
@@ -114,3 +114,16 @@
 @keyframes ct-rise { from { transform: translateY(46px); } }
 @keyframes ct-stamp { from { opacity: 0; transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) { .ct-sent[open], .ct-sent-art .letter, .ct-sent-art .seal { animation: none; } }
+
+.ct-privacy { margin: 0.75rem 0 0; font-size: 0.85rem; opacity: 0.75; }
+.about-page .ct-hero .au-buttons { margin-top: 1.75rem; }
+.about-page.contact-page .sv-new > ul { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .about-page.contact-page .sv-new > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Light here, so it stands apart from the navy office section below */
+.contact-page .sv-steps { background: var(--color-background); }
+.about-page.contact-page .sv-steps h2 { color: var(--color-primary); }
+.about-page.contact-page .sv-steps h2 em { color: var(--color-secondary); }
+.contact-page .sv-steps > ul > li { background: var(--color-tint); }
+.about-page.contact-page .sv-steps h2 { font-size: clamp(1.45rem, 2.2vw, 2.4rem); }

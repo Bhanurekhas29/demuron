@@ -118,6 +118,9 @@ export function IconRows({ section, rows, icons, errorKey }) {
             </div>
             <div className="control">
               <input aria-label={`Item ${index + 1} name`} value={item.label} maxLength={40} onChange={(e) => change(index, { label: e.target.value })} />
+              {item.summary !== undefined && (
+                <input aria-label={`Item ${index + 1} short line`} placeholder="Short line" value={item.summary} maxLength={120} onChange={(e) => change(index, { summary: e.target.value })} />
+              )}
               {section.errors[`${errorKey}_${index}`] && <span className="form-error" role="alert">{section.errors[`${errorKey}_${index}`]}</span>}
             </div>
             <label className="check">
@@ -130,7 +133,7 @@ export function IconRows({ section, rows, icons, errorKey }) {
         ))}
       </ul>
       <button type="button" className="btn btn-outline with-icon add-row" disabled={list.length >= 8}
-        onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, label: '', icon: icons[0][0], visible: true }])}>
+        onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, label: '', ...(errorKey === 'point' && { summary: '' }), icon: icons[0][0], visible: true }])}>
         <Plus size={18} /> Add item
       </button>
     </>

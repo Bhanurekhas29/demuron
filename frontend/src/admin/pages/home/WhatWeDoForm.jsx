@@ -39,6 +39,9 @@ export default function WhatWeDoForm({ canEdit, notify, onName }) {
             {input('label', 'Small label', 40, 'Shown above the heading. It also names this tab.')}
             {input('title', 'Heading', 60)}
             {input('highlight', 'Highlighted words', 60, 'Shown in light blue after the heading.')}
+            <Field wide label="Intro line">
+              <textarea rows={2} value={s.description} maxLength={300} onChange={(e) => set('description', e.target.value)} />
+            </Field>
           </div>
           <Show section={section} name="show_cards" label="Show the cards" />
         </Card>
@@ -66,6 +69,9 @@ export default function WhatWeDoForm({ canEdit, notify, onName }) {
               <Field wide label="Short text">
                 <textarea rows={2} value={card.summary} maxLength={160} onChange={(e) => change(index, { summary: e.target.value })} />
               </Field>
+              <Field wide label="Image description (alt text)">
+                <input value={card.alt} maxLength={150} onChange={(e) => change(index, { alt: e.target.value })} />
+              </Field>
               <Field wide label="Arrow link" help="Where the arrow goes, such as /services#civil-construction." error={errors[`card_link_${index}`]}>
                 <input value={card.link} maxLength={255} onChange={(e) => change(index, { link: e.target.value })} />
               </Field>
@@ -73,7 +79,7 @@ export default function WhatWeDoForm({ canEdit, notify, onName }) {
           </Card>
         ))}
         <button type="button" className="btn btn-outline with-icon add-row" disabled={list.length >= 6}
-          onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, title: '', summary: '', icon: 'worker', link: '/services', image: null, visible: true }])}>
+          onClick={() => section.setRows([...list, { id: `new-${Date.now()}`, title: '', summary: '', alt: '', icon: 'worker', link: '/services', image: null, visible: true }])}>
           <Plus size={18} /> Add card
         </button>
         {canEdit && <div className="save-row"><button type="submit" className="btn" disabled={section.saving}>{section.saving ? 'Saving…' : 'Save changes'}</button></div>}
