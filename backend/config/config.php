@@ -12,8 +12,17 @@ function env_values(): array
 
 function env(string $key, string $default = ''): string
 {
-    $value = env_values()[$key] ?? '';
+    // A hosting service gives these as environment variables instead of a .env file
+    $value = env_values()[$key] ?? (getenv($key) ?: '');
     return $value !== '' ? trim($value, '"') : $default;
+}
+
+// Behind the host's proxy: keep cookies HTTPS-only and rate limits per visitor
+if (env('TRUST_PROXY') === '1') {
+    if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') $_SERVER['HTTPS'] = 'on';
+    $forwarded = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '');
+    $visitor = trim($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $forwarded[0]);
+    if (filter_var($visitor, FILTER_VALIDATE_IP)) $_SERVER['REMOTE_ADDR'] = $visitor;
 }
 
 define('SITE_NAME', 'Demuron');

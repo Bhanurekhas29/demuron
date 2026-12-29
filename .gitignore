@@ -1,7 +1,4 @@
 node_modules/
 frontend/dist/
 .env
-backend/media/*
-!backend/media/.gitkeep
-!backend/media/.htaccess
 backend/vendor/

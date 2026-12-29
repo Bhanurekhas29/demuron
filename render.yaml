@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: demuron
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/public/settings.php
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: DB_HOST, sync: false }
+      - { key: DB_PORT, value: "4000" }
+      - { key: DB_NAME, value: demuron_db }
+      - { key: DB_USER, sync: false }
+      - { key: DB_PASS, sync: false }
+      - { key: DB_SSL, value: "1" }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: APP_KEY, generateValue: true }

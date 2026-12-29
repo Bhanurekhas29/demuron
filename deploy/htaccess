@@ -1,0 +1,13 @@
+Options -Indexes
+
+<FilesMatch "(^\.|\.(sql|md|json|lock)$|^router\.php$)">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(config|includes|database|vendor)(/|$) - [F,L]
+# Page addresses such as /about-us are handled by the React app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/(api|media)/
+RewriteRule ^ /index.html [L]
