@@ -1,0 +1,62 @@
+.site-header { position: sticky; top: 0; z-index: 40; background: var(--color-tint); transition: box-shadow 0.25s; }
+.site-header.scrolled { box-shadow: 0 6px 20px color-mix(in srgb, var(--color-primary) 16%, transparent); }
+.site-header-in { display: flex; align-items: center; gap: 0.75rem; min-height: 76px; max-width: 1440px; margin: 0 auto; padding: 0.5rem 1rem; }
+
+.site-brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; min-height: var(--tap); margin-right: auto; text-decoration: none; }
+.site-brand img { flex: none; width: 52px; height: 52px; object-fit: contain; }
+.site-names { display: flex; flex-direction: column; min-width: 0; padding-left: 0.6rem; border-left: 1px solid var(--color-border); }
+.site-name { color: var(--color-primary); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
+.site-tagline { color: var(--color-accent); font-size: 0.6rem; font-weight: 700; line-height: 1.35; text-transform: uppercase; }
+.site-tagline .nowrap { white-space: nowrap; }
+
+.site-nav, .site-header-in > .cta { display: none; }
+.site-header ul { margin: 0; padding: 0; list-style: none; }
+.site-header nav a { position: relative; display: flex; align-items: center; min-height: var(--tap); color: var(--color-primary); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.site-header nav a::after { content: ''; position: absolute; right: 0; bottom: 4px; left: 0; height: 3px; border-radius: 99px; background: var(--color-secondary); transform: scaleX(0); transition: transform 0.25s; }
+.site-header nav a:hover::after, .site-header nav a.active::after { transform: scaleX(1); }
+.site-header nav a.active { color: var(--color-secondary); }
+.site-header a:focus-visible, .site-header button:focus-visible { outline-color: var(--color-accent); }
+
+.cta { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.6rem; min-height: 48px; padding: 0.5rem 1.4rem; border-radius: var(--radius); background: var(--color-accent); color: var(--color-primary); font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform 0.2s, box-shadow 0.2s; }
+.cta svg { transition: transform 0.2s; }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 8px 18px color-mix(in srgb, var(--color-accent) 45%, transparent); }
+.cta:hover svg { transform: translateX(3px); }
+
+.site-burger, .site-close { display: grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-primary); cursor: pointer; }
+
+.site-drawer { width: min(320px, 86vw); height: 100%; max-height: 100%; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--color-background); }
+.site-drawer::backdrop { background: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+.site-drawer[open] { animation: drawer-in 0.25s ease; }
+.site-drawer-in { display: flex; flex-direction: column; gap: 0.75rem; min-height: 100%; padding: 0.75rem 1.25rem 1.5rem; }
+.site-close { align-self: flex-end; }
+.site-drawer nav li { border-bottom: 1px solid var(--color-border); }
+.site-drawer nav a { min-height: 52px; font-size: 1.05rem; }
+.site-drawer nav a::after { right: auto; bottom: 6px; width: 36px; }
+body:has(.site-drawer[open]) { overflow: hidden; }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+
+@media (min-width: 1024px) {
+  .site-header-in { gap: 1.25rem; min-height: 96px; padding: 0.5rem 1.25rem; }
+  .site-burger { display: none; }
+  .site-nav { display: block; }
+  .site-nav ul { display: flex; gap: 1.1rem; }
+  .site-header-in > .cta { display: inline-flex; padding: 0.5rem 1rem; }
+  .site-brand { flex: 0 1 auto; }
+  /* Equal space between the logo, the menu and the button */
+  .site-nav { margin-right: auto; }
+  .site-brand img { width: 64px; height: 64px; }
+  .site-name { font-size: 1.5rem; }
+}
+@media (min-width: 1280px) {
+  .site-header-in { gap: 2rem; padding: 0.5rem 2rem; }
+  .site-nav ul { gap: 2.25rem; }
+  .site-nav a { font-size: 1.1rem; }
+  .site-header-in > .cta { padding: 0.5rem 1.75rem; }
+  .site-brand img { width: 80px; height: 80px; }
+  .site-name { font-size: 1.9rem; }
+  .site-tagline { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header nav a::after, .cta, .cta svg { transition: none; }
+  .site-drawer[open] { animation: none; }
+}

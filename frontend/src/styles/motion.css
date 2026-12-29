@@ -1,0 +1,38 @@
+/* Scroll-in and hover movement for the public pages. "translate" and "scale" are used
+   so that these never fight with the "transform" effects on individual sections. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='wait'] { opacity: 0; }
+  [data-reveal='in'] { animation: scroll-in 0.7s ease backwards; }
+  .about-page .au-hero > * { animation: scroll-in 0.8s ease backwards; }
+  .about-page .au-hero > :nth-child(2) { animation-delay: 0.12s; }
+  .about-page .au-hero > :nth-child(3) { animation-delay: 0.24s; }
+  .about-page .au-hero > :nth-child(4) { animation-delay: 0.36s; }
+}
+@keyframes scroll-in { from { opacity: 0; translate: 0 28px; } }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Buttons and cards lift */
+  #root main :is(.au-buttons a, .advantage-button, .work-button, .who-button, .what-card, .ct-form button,
+    .au-values li, .au-process li, .au-commitment li, .au-purpose > div, .sv-capabilities li, .together-stats li,
+    .sv-core article),
+  #root .footer-social a {
+    transition: translate 0.25s, transform 0.25s, box-shadow 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  #root main :is(.au-buttons a, .advantage-button, .work-button, .who-button, .ct-form button:enabled):hover,
+  #root .footer-social a:hover { translate: 0 -3px; }
+  #root main :is(.what-card, .au-values li, .au-process li, .au-commitment li, .sv-capabilities li, .together-stats li):hover { translate: 0 -8px; }
+  #root main .au-purpose > div:hover { translate: 0 -5px; }
+
+  /* Photos zoom inside their frame */
+  #root main :is(.what-card, .work-cards li, .pj-group li, .sv-capabilities li) { overflow: hidden; }
+  #root main :is(.what-card, .work-cards li, .pj-group li, .sv-capabilities li) img,
+  #root main :is(.sv-core article > img, .au-who-images img, .clients-track img) { transition: scale 0.5s ease; }
+  #root main :is(.what-card, .work-cards li, .pj-group li, .sv-capabilities li):hover img { scale: 1.07; }
+  #root main :is(.sv-core article > img, .au-who-images img):hover { scale: 1.03; }
+  #root main .clients-track img:hover { scale: 1.1; }
+
+  /* Icons grow with their card */
+  #root main :is(.advantage-icon, .au-circle, .what-icon, .together-stats svg, .au-commitment li > svg, .ct-touch li > svg) { transition: scale 0.3s ease; }
+  #root main :is(.advantage-cards li, .au-values li, .au-process li, .what-card):hover :is(.advantage-icon, .au-circle, .what-icon),
+  #root main :is(.together-stats li, .au-commitment li, .ct-touch li):hover > svg { scale: 1.14; }
+}

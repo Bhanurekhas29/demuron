@@ -1,0 +1,71 @@
+/* Hero */
+.about-page .sv-hero .au-label::before { display: none; }
+.sv-hero .au-label::after { content: ''; width: 50px; height: 2px; background: var(--color-accent); }
+.about-page .sv-hero h1 { white-space: normal; font-size: clamp(2rem, 3.3vw, 3.75rem); }
+.sv-hero h1 span { display: block; }
+.sv-hero h1 em { color: var(--color-secondary); font-style: normal; }
+.about-page .sv-hero .au-hero-text { max-width: 34rem; }
+
+.services-page .sv-label { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 0; color: var(--color-check); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sv-label::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }
+.services-page .sv-description { max-width: 57rem; margin: 1rem auto 0; font-size: clamp(1rem, 1.12vw, 1.28rem); }
+
+/* Core services: photo and list, swapping sides */
+.sv-core { text-align: center; }
+.sv-core > .sv-description { color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); }
+.sv-core article { display: grid; margin-top: 2.5rem; overflow: hidden; scroll-margin-top: 100px; border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); border-right: 5px solid var(--color-secondary); border-radius: 16px; text-align: left; box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 6%, transparent); }
+.sv-core article img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.sv-core article div { align-self: center; padding: 2rem 1.25rem; }
+.sv-core strong { display: flex; align-items: center; gap: 1rem; color: var(--color-accent); font-size: clamp(2rem, 2.5vw, 2.8rem); }
+.sv-core strong::after { content: ''; width: 40px; height: 2px; background: currentColor; }
+.about-page .sv-core h3 { margin-top: 1.25rem; font-size: clamp(1.15rem, 1.4vw, 1.6rem); text-transform: uppercase; }
+.about-page .sv-core ul { display: grid; gap: 0.85rem; margin-top: 1.5rem; }
+.sv-core li { display: flex; align-items: flex-start; gap: 0.75rem; color: color-mix(in srgb, var(--color-text) 72%, var(--color-background)); font-size: clamp(0.95rem, 1vw, 1.1rem); line-height: 1.45; }
+.sv-core li svg { flex: none; margin-top: 0.1rem; color: var(--color-accent); }
+
+/* Additional capabilities */
+.sv-capabilities { color: var(--color-background); text-align: center; background: linear-gradient(color-mix(in srgb, var(--color-primary) 88%, transparent), color-mix(in srgb, var(--color-primary) 88%, transparent)), var(--photo, none) center / cover no-repeat var(--color-primary); }
+.services-page .sv-capabilities .sv-label { color: var(--color-secondary); }
+.about-page .sv-capabilities h2 { color: var(--color-background); }
+.sv-capabilities .sv-description { opacity: 0.78; }
+.sv-capabilities ul { display: grid; gap: 1.25rem; text-align: left; }
+.sv-capabilities li { position: relative; overflow: hidden; aspect-ratio: 273 / 313; border: 1px solid color-mix(in srgb, var(--color-background) 35%, transparent); border-radius: 16px; }
+.sv-capabilities li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-capabilities li div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; background: linear-gradient(to top, var(--color-primary) 8%, color-mix(in srgb, var(--color-primary) 55%, transparent) 40%, color-mix(in srgb, var(--color-primary) 8%, transparent)); }
+.sv-capabilities li svg { color: var(--color-secondary); }
+.about-page .sv-capabilities h3 { margin-top: 0.75rem; color: var(--color-background); font-size: clamp(1rem, 1vw, 1.1rem); }
+
+/* Commitment banner */
+.sv-promise > div { display: flex; flex-direction: column; align-items: center; padding: 2rem 1.25rem; border-radius: 40px; color: var(--color-background); text-align: center; background: linear-gradient(color-mix(in srgb, var(--color-primary) 88%, transparent), color-mix(in srgb, var(--color-primary) 88%, transparent)), var(--photo, none) center / cover no-repeat var(--color-primary); }
+.sv-promise span { display: grid; place-items: center; width: 80px; height: 80px; border: 2px solid var(--color-teal); border-radius: 50%; color: var(--color-secondary); }
+.about-page .sv-promise h2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; color: var(--color-background); font-size: clamp(1.5rem, 1.8vw, 2.1rem); }
+.sv-promise h2::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }
+.sv-promise p { max-width: 41rem; margin: 0.75rem 0 0; color: var(--color-secondary); font-size: clamp(1rem, 1.12vw, 1.28rem); }
+
+/* Closing banner */
+.sv-connect > div { padding: 3rem 1.25rem; border-radius: 24px; color: var(--color-background); text-align: center; background: linear-gradient(90deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 55%, transparent)), var(--photo, none) 70% center / cover no-repeat var(--color-primary); }
+.about-page .sv-connect h2 { margin: 0; color: var(--color-background); font-size: clamp(1.7rem, 2.6vw, 2.9rem); }
+.sv-connect p { max-width: 45rem; margin: 1.25rem auto 0; font-size: clamp(1rem, 1.12vw, 1.28rem); opacity: 0.8; }
+.sv-connect .au-buttons { justify-content: center; }
+
+@media (min-width: 640px) {
+  .sv-capabilities ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-page .sv-capabilities ul { display: grid; }
+}
+@media (min-width: 900px) {
+  .sv-core article { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 21vw; }
+  .sv-core article div { padding: 2rem 3vw; }
+  .sv-core article img { height: 0; min-height: 100%; }
+  .sv-core article:nth-of-type(even) { border-right-width: 1px; border-left: 5px solid var(--color-secondary); }
+  .sv-core article:nth-of-type(even) img { order: 2; }
+  .sv-capabilities ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .about-page .sv-hero { min-height: 33.4vw; }
+  .sv-capabilities ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1vw; }
+}
+@media (min-width: 1024px) {
+  .about-page .sv-promise { padding-right: 5.6vw; padding-bottom: 0.5rem; padding-left: 5.6vw; }
+  .about-page .sv-connect { padding-top: 0.5rem; padding-right: 1.7vw; padding-left: 1.7vw; }
+  .sv-connect > div { padding: 4.5vw 2vw; }
+}

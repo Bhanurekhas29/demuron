@@ -1,0 +1,5 @@
+-- TEST DATA ONLY. Never import on the live site; delete before go-live.
+SET time_zone = '+04:00';
+INSERT INTO enquiries (full_name, company_name, email, phone, service, project_location, message, created_at) VALUES ('Sample Ahmed', 'Sample Villas', 'ahmed@example.com', '+971 50 000 0001', 'Annual Maintenance Contracts (AMC)', 'Al Safa, Dubai', 'Need an AMC quote for our villa.', NOW() - INTERVAL 20 MINUTE);
+INSERT INTO enquiries (full_name, company_name, email, phone, service, project_location, message, created_at) VALUES ('Sample Sara', 'Sample Offices', 'sara@example.com', '+971 50 000 0002', 'Interior Fit-Out & Turnkey Solutions', 'Business Bay, Dubai', 'Interior fit-out for a second floor office.', NOW() - INTERVAL 3 HOUR);
+INSERT INTO enquiries (full_name, company_name, email, phone, service, project_location, message, created_at) VALUES ('Sample John', 'Sample Contracting', 'john@example.com', '+971 50 000 0003', 'Civil Construction & Contracting', 'Al Barsha, Dubai', 'Steel fixing work needed for a G+3 building.', NOW() - INTERVAL 1 DAY);

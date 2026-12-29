@@ -1,0 +1,45 @@
+.together { padding: 1.25rem 1.25rem 3rem; background: var(--color-background); }
+.together-banner { padding: 3rem 1.5rem 6rem; border-radius: 28px; color: var(--color-background); background: linear-gradient(color-mix(in srgb, var(--color-primary) 88%, transparent), color-mix(in srgb, var(--color-primary) 62%, transparent)), var(--photo, none) 72% top / cover no-repeat var(--color-primary); }
+.together-label { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.together-label::before { content: ''; flex: none; width: 40px; height: 3px; background: var(--color-accent); }
+.together h2 span { display: block; }
+.together h2 { max-width: 13em; margin: 1rem 0 0; color: var(--color-background); font-size: clamp(1.9rem, 3.3vw, 3.75rem); line-height: 1.17; text-wrap: balance; }
+.together h2 em { color: var(--color-secondary); font-style: normal; }
+.together-description { max-width: 36rem; margin: 1.5rem 0 0; font-size: clamp(1rem, 1.22vw, 1.4rem); line-height: 1.6; opacity: 0.8; }
+.together-buttons { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2.25rem; }
+.together-buttons a { display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: clamp(52px, 3.9vw, 70px); padding: 0.7rem clamp(1.25rem, 3vw, 2.5rem); border: 1px solid transparent; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.together-buttons .primary { background: var(--color-accent); color: var(--color-primary); }
+.together-buttons .outline { border-color: color-mix(in srgb, var(--color-background) 65%, transparent); color: var(--color-background); transition: background-color 0.2s, color 0.2s; }
+.together-buttons .outline:hover { background: var(--color-background); color: var(--color-primary); }
+.together-buttons a svg { transition: transform 0.2s; }
+.together-buttons a:hover svg { transform: translateX(4px); }
+/* The stats card sits over the bottom edge of the banner */
+.together-stats { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: -3.5rem 0.75rem 0; padding: 0.75rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent); border-radius: 22px; background: var(--color-background); box-shadow: 0 14px 34px color-mix(in srgb, var(--color-primary) 14%, transparent); list-style: none; }
+.together-stats li { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0.5rem; }
+.together-stats li + li { border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent); }
+.together-stats svg { flex: none; }
+.together-stats .navy { color: var(--color-primary); }
+.together-stats .sky { color: var(--color-secondary); }
+.together-stats .orange { color: var(--color-accent); }
+.together-stats strong { display: block; color: var(--color-primary); font-size: clamp(1.5rem, 1.8vw, 2rem); line-height: 1.2; }
+.together-stats span { color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); font-size: clamp(0.95rem, 1vw, 1.1rem); }
+
+@media (min-width: 640px) {
+  .together { padding: 2rem 2vw 4rem; }
+  .together-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; margin: -4rem 2rem 0; }
+  .together-stats li:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 1024px) {
+  .together-banner { min-height: 32.6vw; padding: 5.5vw max(2.5rem, calc((100vw - 1440px) / 2)) 7vw 2.25vw; background: var(--photo, none) center top / cover no-repeat var(--color-primary); }
+  .together-stats { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; column-gap: 0; margin: -3.6vw 5.6vw 0; }
+  .together-stats li { padding: 1.25rem 1.5rem; }
+  .together-stats li + li { border-top: 0; border-left: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .together-buttons a svg, .together-buttons .outline { transition: none; }
+}
+
+@media (max-width: 639px) {
+  .together-banner { padding-right: 1.1rem; padding-left: 1.1rem; }
+  .together-buttons a { width: 100%; }
+}

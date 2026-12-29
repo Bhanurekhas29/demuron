@@ -1,0 +1,58 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); color: var(--color-primary); line-height: 1.2; }
+img { max-width: 100%; height: auto; }
+
+input, button { font: inherit; font-size: 1rem; }
+input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+
+.btn {
+  min-height: var(--tap);
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.65; cursor: default; }
+.btn-outline { background: transparent; color: var(--color-primary); }
+
+.page-center {
+  min-height: 70dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Pill shine: a band of light that sweeps across now and then, and on hover */
+.shine { position: relative; overflow: hidden; }
+.shine::after { content: ''; position: absolute; top: 0; bottom: 0; left: -75%; width: 50%; background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--color-background) 55%, transparent), transparent); transform: skewX(-20deg); pointer-events: none; animation: shine 4s ease-in-out infinite; }
+.shine:hover::after { animation: shine-once 0.7s ease; }
+@keyframes shine { 0% { left: -75%; } 30%, 100% { left: 130%; } }
+@keyframes shine-once { from { left: -75%; } to { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .shine::after { display: none; } }

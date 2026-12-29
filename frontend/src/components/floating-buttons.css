@@ -1,0 +1,32 @@
+.floating { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 30; display: flex; flex-direction: column; gap: 0.75rem; }
+.floating .fab { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 2px solid var(--color-background); border-radius: 50%; cursor: pointer; box-shadow: 0 8px 20px color-mix(in srgb, var(--color-primary) 35%, transparent); -webkit-touch-callout: none; user-select: none; transition: scale 0.2s; }
+.floating .whatsapp { background: #25d366; color: var(--color-background); }
+.floating .call { background: var(--color-accent); color: var(--color-background); }
+.floating .email { background: #e8433a; color: var(--color-background); }
+.floating :is(a, button):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* Email options */
+.floating-menu { position: absolute; bottom: 0; overflow: hidden; border-radius: 18px; background: var(--color-background); box-shadow: 0 18px 44px color-mix(in srgb, var(--color-primary) 30%, transparent); animation: menu-in 0.22s ease; }
+.floating-menu header { padding: 0.85rem 1rem; border-bottom: 3px solid var(--color-accent); background: var(--color-primary); color: var(--color-background); }
+.floating-menu header strong { display: block; font-size: 1rem; }
+.floating-menu header span { display: block; overflow-wrap: anywhere; color: var(--color-secondary); font-size: 0.82rem; }
+.floating-menu > :is(a, button) { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 62px; padding: 0.6rem 0.85rem; border: 0; background: none; color: var(--color-primary); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background-color 0.2s; }
+.floating-menu > :is(a, button):hover { background: var(--color-tint); }
+.floating-menu > a { border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent); }
+.floating-menu i { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--color-primary); color: var(--color-secondary); }
+.floating-menu .done i { background: var(--color-check); color: var(--color-background); }
+.floating-menu span b { display: block; font-size: 0.95rem; }
+.floating-menu span small { display: block; opacity: 0.75; font-size: 0.78rem; }
+.floating-menu > :is(a, button) > svg { flex: none; margin-left: auto; color: var(--color-accent); }
+@keyframes menu-in { from { opacity: 0; translate: 12px 0; scale: 0.96; } }
+
+@media (hover: hover) { .floating .fab:hover { scale: 1.1; } }
+@media (max-width: 1023px) { .floating .fab { touch-action: none; } }
+@media (prefers-reduced-motion: reduce) { .floating .fab { transition: none; } .floating-menu { animation: none; } }
+@media print { .floating { display: none; } }
+
+/* A soft ring that keeps spreading from the WhatsApp button */
+.floating .whatsapp { position: relative; }
+.floating .whatsapp::after { content: ''; position: absolute; inset: -2px; border: 2px solid #25d366; border-radius: 50%; pointer-events: none; animation: ring 2.2s ease-out infinite; }
+@keyframes ring { from { opacity: 0.8; scale: 1; } 70%, to { opacity: 0; scale: 1.55; } }
+@media (prefers-reduced-motion: reduce) { .floating .whatsapp::after { display: none; } }

@@ -1,0 +1,42 @@
+/* One container for the whole website. Backgrounds run edge to edge; content stays inside this width
+   with space on the left and right. Change these two values to change every page at once. */
+:root { --container: 1376px; --gutter: 1.25rem; }
+@media (min-width: 640px) { :root { --gutter: 2rem; } }
+
+/* --side for full-width blocks, --side-in for a column inside one */
+#root { --side: max(var(--gutter), calc((100% - var(--container)) / 2)); --side-in: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+
+#root .site-header-in,
+#root .footer-grid,
+#root .footer-copy { max-width: none; padding-right: var(--side); padding-left: var(--side); }
+
+/* Home */
+#root .hero-body,
+#root .what,
+#root .advantage,
+#root .work,
+#root .clients,
+#root .together { padding-right: var(--side); padding-left: var(--side); }
+#root .work-cards { margin-right: 0; margin-left: 0; }
+#root .clients h2, #root .clients > p { padding-right: 0; padding-left: 0; }
+
+/* About Us, Services, Projects, Contact */
+#root .about-page section:not(.ct-office) { padding-right: var(--side); padding-left: var(--side); }
+
+@media (min-width: 1024px) {
+  /* These two have a photo that runs to the right edge; their text lines up with the rest */
+  #root .who-text { padding-left: var(--side-in); }
+  #root .expertise-body { --pad: var(--side-in); }
+  #root .hero-corner { right: var(--gutter); }
+
+  #root .together-banner { padding-right: 3rem; padding-left: 3rem; }
+  #root .together-stats { margin-right: 2rem; margin-left: 2rem; }
+  #root .au-connect > div { padding-right: 3rem; padding-left: 3rem; }
+  #root .ct-office > div { padding-left: var(--side-in); }
+}
+@media (min-width: 640px) {
+  #root .pj-tabs { margin-right: var(--side); margin-left: var(--side); }
+}
+@media (min-width: 1100px) {
+  #root .ct-touch { column-gap: 3rem; }
+}

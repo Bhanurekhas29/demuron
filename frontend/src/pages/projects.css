@@ -1,0 +1,60 @@
+/* Hero */
+.about-page .pj-hero .au-label::before { display: none; }
+.pj-hero .au-label::after { content: ''; width: 50px; height: 2px; background: var(--color-accent); }
+.about-page .pj-hero h1 { font-size: clamp(2rem, 3.5vw, 4rem); }
+.pj-hero h1 em { color: var(--color-secondary); font-style: normal; }
+.about-page .pj-hero .au-hero-text { max-width: 33rem; }
+
+/* Category tabs, sitting over the bottom edge of the banner */
+.pj-tabs { position: sticky; top: var(--header); z-index: 5; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 1rem 1rem 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); border-radius: 16px; background: var(--color-background); box-shadow: 0 8px 22px color-mix(in srgb, var(--color-primary) 10%, transparent); }
+.pj-tabs.over { margin-top: -2.2rem; }
+.pj-tabs button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.3rem; min-height: clamp(52px, 4.3vw, 78px); padding: 0.5rem 0.25rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--color-primary); font: inherit; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.pj-tabs button + button { border-left: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); }
+.pj-tabs button:hover { background: var(--color-tint); }
+.pj-tabs button svg { flex: none; color: color-mix(in srgb, var(--color-text) 45%, var(--color-background)); }
+.pj-tabs button[aria-current='true'] { border-bottom-color: var(--color-secondary); }
+.pj-tabs button[aria-current='true'] svg { color: var(--color-secondary); }
+
+/* Project groups */
+.pj-group { text-align: center; scroll-margin-top: calc(var(--header) + 90px); }
+.about-page .pj-group h2 { margin: 0; color: var(--color-text); font-size: clamp(1.45rem, 1.8vw, 2.1rem); }
+.pj-group.facilities h2 { text-transform: uppercase; }
+.about-page .pj-group .pj-description { max-width: 48rem; margin: 1rem auto 0; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); font-size: clamp(0.95rem, 1vw, 1.15rem); }
+.pj-group ul { display: grid; gap: 1.5rem; text-align: left; }
+.pj-group li { overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); border-radius: 16px; background: var(--color-background); transition: transform 0.3s, box-shadow 0.3s; }
+.pj-group li:hover { transform: translateY(-6px); box-shadow: 0 14px 28px color-mix(in srgb, var(--color-primary) 16%, transparent); }
+.pj-group.civil li { background: var(--color-tint); }
+.pj-group img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.pj-group.residential img, .pj-group.facilities img { aspect-ratio: 4 / 3; }
+.pj-group li div { padding: 1.25rem 1.25rem 1.5rem; }
+.about-page .pj-group h3 { color: var(--color-text); font-size: clamp(1rem, 1vw, 1.15rem); line-height: 1.45; }
+.about-page .pj-group li p { margin: 0.5rem 0 0; font-size: clamp(0.95rem, 1vw, 1.12rem); }
+.pj-group .detail { color: var(--color-accent); }
+.pj-group .scope { color: color-mix(in srgb, var(--color-text) 72%, var(--color-background)); }
+
+/* Closing banner */
+.pj-connect > div { padding: 2.5rem 1.25rem; border-radius: 24px; color: var(--color-background); background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--color-primary) 55%, var(--color-text)) 90%, transparent), color-mix(in srgb, color-mix(in srgb, var(--color-primary) 55%, var(--color-text)) 90%, transparent)), var(--photo, none) center / cover no-repeat var(--color-primary); }
+.about-page .pj-connect .pj-kicker { margin: 0; color: var(--color-accent); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.about-page .pj-connect h2 { margin: 0.75rem 0 0; color: var(--color-background); font-size: clamp(2rem, 3.2vw, 3.6rem); white-space: normal; }
+.pj-connect h2 span { display: block; }
+.pj-connect h2 em { color: color-mix(in srgb, var(--color-check) 65%, var(--color-secondary)); font-style: normal; }
+.pj-connect h2 b { color: var(--color-accent); }
+.pj-connect h2::after { content: ''; display: block; width: 60px; height: 2px; margin-top: 1.25rem; background: var(--color-accent); }
+.about-page .pj-connect .pj-text { max-width: 36rem; margin: 1.75rem 0 0; font-size: clamp(1rem, 1.12vw, 1.28rem); opacity: 0.8; }
+.pj-connect .au-buttons a { text-transform: uppercase; }
+.pj-connect .au-buttons .outline { border-color: var(--color-check); }
+
+@media (min-width: 640px) {
+  .pj-tabs { margin-right: 6.2vw; margin-left: 6.2vw; }
+  .pj-tabs button { flex-direction: row; gap: 0.75rem; padding: 0.5rem 1rem; font-size: clamp(0.85rem, 1.1vw, 1.25rem); }
+  .pj-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+}
+@media (min-width: 1100px) {
+  .about-page .pj-hero { min-height: 33.8vw; }
+  .pj-group ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-page .pj-connect { padding-right: 5.4vw; padding-left: 5.4vw; }
+  .pj-connect > div { padding: 2.5vw 4.4vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-group li { transition: none; }
+}

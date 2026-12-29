@@ -1,0 +1,220 @@
+import { useEffect, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Building, Building2, Mail, MapPin, Phone, Send, SquarePen, User } from 'lucide-react';
+import { useSite } from '../config/SiteContext.jsx';
+import { apiRequest } from '../services/api.js';
+import { Button, photo } from './AboutUs.jsx';
+import './contact.css';
+
+// A heading's final full stop is shown in orange
+function Dotted({ text }) {
+  return text.endsWith('.') ? <>{text.slice(0, -1)}<b>.</b></> : text;
+}
+
+function Hero({ data: { settings: s } }) {
+  return (
+    <section className="au-hero ct-hero" style={photo(s.image)}>
+      <p className="au-label">{s.label}</p>
+      <h1><span>{s.title}</span> <em>{s.highlight}</em> <span><Dotted text={s.title_end} /></span></h1>
+      {s.description && <p className="au-hero-text">{s.description}</p>}
+    </section>
+  );
+}
+
+// The same rules are checked again by the server
+const RULES = {
+  full_name: (v) => (/^[\p{L}\p{M} .'’-]{2,100}$/u.test(v) ? '' : 'Please enter your full name.'),
+  company_name: (v) => (v.length >= 2 && v.length <= 120 ? '' : 'Please enter your company name.'),
+  email: (v) => (v.length <= 190 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : 'Please enter a valid email address.'),
+  phone: (v) => {
+    const digits = v.replace(/\D/g, '').length;
+    return /^\+?[\d\s()-]{7,30}$/.test(v) && digits >= 7 && digits <= 15 ? '' : 'Please enter a valid phone number.';
+  },
+  service: (v) => (v ? '' : 'Please select a service.'),
+  project_location: (v) => (v.length >= 2 && v.length <= 120 ? '' : 'Please enter the project location.'),
+  message: (v) => {
+    if (v.length > 2000) return 'Please keep the message under 2000 characters.';
+    return v.length >= 10 ? '' : 'Please write at least 10 characters.';
+  },
+};
+const FIELDS = [
+  { name: 'full_name', key: 'name', Icon: User, max: 100, autoComplete: 'name' },
+  { name: 'company_name', key: 'company', Icon: Building2, max: 120, autoComplete: 'organization' },
+  { name: 'email', key: 'email', Icon: Mail, max: 190, type: 'email', autoComplete: 'email' },
+  { name: 'phone', key: 'phone', Icon: Phone, max: 30, type: 'tel', autoComplete: 'tel' },
+  { name: 'service', key: 'service' },
+  { name: 'project_location', key: 'location', Icon: MapPin, max: 120 },
+  { name: 'message', key: 'message', max: 2000 },
+];
+const empty = Object.fromEntries([...FIELDS.map((f) => [f.name, '']), ['website', '']]);
+
+function EnquiryForm({ settings: s, options }) {
+  const [params] = useSearchParams();
+  const [values, setValues] = useState(empty);
+  const [errors, setErrors] = useState({});
+  const [result, setResult] = useState(null);
+  const [sending, setSending] = useState(false);
+
+  // A link such as /contact-us?service=… opens the form with that service chosen
+  const wanted = params.get('service');
+  useEffect(() => {
+    const match = options.find((option) => option.title === wanted || option.anchor === wanted);
+    if (match) setValues((old) => ({ ...old, service: match.title }));
+  }, [wanted, options]);
+
+  const change = (name, value) => {
+    setValues((old) => ({ ...old, [name]: value }));
+    if (errors[name]) setErrors((old) => ({ ...old, [name]: '' }));
+  };
+  const showErrors = (found) => {
+    setErrors(found);
+    const first = FIELDS.find((field) => found[field.name]);
+    if (first) document.getElementById(`ct-${first.name}`)?.focus();
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setResult(null);
+    const found = Object.fromEntries(FIELDS.map((f) => [f.name, RULES[f.name](values[f.name].trim())]).filter(([, message]) => message));
+    showErrors(found);
+    if (Object.keys(found).length) return;
+    setSending(true);
+    try {
+      const reply = await apiRequest('enquiries/submit.php', { method: 'POST', body: values });
+      setValues(empty);
+      setResult({ ok: true, text: reply.message });
+    } catch (error) {
+      showErrors(error.errors ?? {});
+      setResult({ ok: false, text: error.message });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <form className="ct-form" onSubmit={submit} noValidate>
+      <header>
+        <span><SquarePen size={30} aria-hidden="true" /></span>
+        <div>
+          <h3>{s.form_title}</h3>
+          <p>{s.form_text}</p>
+        </div>
+      </header>
+      {FIELDS.map(({ name, key, Icon, max, type = 'text', autoComplete }) => {
+        const props = {
+          id: `ct-${name}`, name, value: values[name], required: true, onChange: (e) => change(name, e.target.value),
+          'aria-invalid': Boolean(errors[name]), 'aria-describedby': errors[name] ? `ct-${name}-error` : undefined,
+        };
+        return (
+          <div key={name} className={name === 'message' ? 'ct-field wide' : 'ct-field'}>
+            <label htmlFor={props.id}>{s[`${key}_label`]} <i aria-hidden="true">*</i></label>
+            <div className="ct-control">
+              {Icon && <Icon size={18} aria-hidden="true" />}
+              {name === 'service' && (
+                <select {...props}>
+                  <option value="">{s.service_hint}</option>
+                  {options.map((option) => <option key={option.id} value={option.title}>{option.title}</option>)}
+                </select>
+              )}
+              {name === 'message' && <textarea {...props} rows={5} maxLength={max} placeholder={s.message_hint} />}
+              {name !== 'service' && name !== 'message' && <input {...props} type={type} maxLength={max} autoComplete={autoComplete} placeholder={s[`${key}_hint`]} />}
+            </div>
+            {errors[name] && <p className="ct-error" id={`ct-${name}-error`} role="alert">{errors[name]}</p>}
+          </div>
+        );
+      })}
+      {/* Left empty by people; bots fill it in */}
+      <input className="ct-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => change('website', e.target.value)} />
+      <div className="wide">
+        <button type="submit" disabled={sending}>{sending ? 'Sending…' : s.button_label} <Send size={18} aria-hidden="true" /></button>
+        {result && <p className={result.ok ? 'ct-result ok' : 'ct-result'} role="status">{result.text}</p>}
+      </div>
+    </form>
+  );
+}
+
+function Touch({ data: { settings: s, cards }, contact }) {
+  const c = contact ?? {};
+  const channels = [
+    s.show_phone && c.phone && ['Phone Number', Phone, <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a>],
+    s.show_email && c.email && ['Email Address', Mail, <a href={`mailto:${c.email}?subject=${encodeURIComponent(c.email_subject)}&body=${encodeURIComponent(c.email_body)}`}>{c.email}</a>],
+    s.show_address && c.address_main && ['Office Address', Building, <>{c.address_main}<br />{c.address_area}<br />{c.address_details}</>],
+  ].filter(Boolean);
+  return (
+    <section className="ct-touch" id="enquiry">
+      <div>
+        <p className="ct-kicker">{s.label}</p>
+        <h2>{s.title} <em>{s.highlight}</em></h2>
+        <p className="ct-intro">{s.description}</p>
+        <ul>
+          {channels.map(([label, Shape, content]) => (
+            <li key={label}>
+              <Shape size={26} aria-hidden="true" />
+              <div><strong>{label}</strong><span>{content}</span></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <EnquiryForm settings={s} options={cards} />
+    </section>
+  );
+}
+
+function Office({ data: { settings: s }, contact }) {
+  const address = [contact?.address_main, contact?.address_area].filter(Boolean);
+  const map = s.show_map && s.map_query;
+  return (
+    <section className={map ? 'ct-office' : 'ct-office no-map'}>
+      <div>
+        <p className="au-label">{s.label}</p>
+        <h2>{s.title} <em>{s.highlight}</em></h2>
+        {s.description && <p className="ct-intro">{s.description}</p>}
+        {address.length > 0 && (
+          <p className="ct-address"><MapPin size={22} aria-hidden="true" /><span>{address.map((line) => <span key={line}>{line}</span>)}</span></p>
+        )}
+      </div>
+      {map && <iframe title="Map showing our office" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(s.map_query)}&output=embed`} />}
+    </section>
+  );
+}
+
+function Connect({ data: { settings: s } }) {
+  return (
+    <section className="au-connect ct-connect">
+      <div style={photo(s.image)}>
+        <p className="au-label">{s.label}</p>
+        <h2>{s.title}<span><em>{s.highlight}</em> <Dotted text={s.title_end} /></span></h2>
+        {s.description && <p>{s.description}</p>}
+        <div className="au-buttons">
+          {s.show_button && <Button label={s.button_label} link={s.button_link} className="outline" />}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Contact() {
+  const { name } = useSite();
+  const { hash, key } = useLocation();
+  const [sections, setSections] = useState({});
+  const [contact, setContact] = useState(null);
+  useEffect(() => {
+    document.title = `Contact Us | ${name}`;
+  }, [name]);
+  useEffect(() => {
+    apiRequest('public/page.php?page=contact-us').then((result) => setSections(result.sections)).catch(() => setSections({}));
+    apiRequest('public/footer.php').then((result) => setContact(result.footer.settings)).catch(() => setContact(null));
+  }, []);
+  useEffect(() => {
+    if (hash && sections.form) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash, key, sections.form]);
+
+  return (
+    <div className="about-page contact-page">
+      {sections.hero && <Hero data={sections.hero} />}
+      {sections.form && <Touch data={sections.form} contact={contact} />}
+      {sections.location && <Office data={sections.location} contact={contact} />}
+      {sections.connect && <Connect data={sections.connect} />}
+    </div>
+  );
+}

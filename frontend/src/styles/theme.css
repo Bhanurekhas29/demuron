@@ -1,0 +1,22 @@
+/* Brand values. Change colors and fonts here only. */
+:root {
+  --color-primary: #002a58;
+  --color-secondary: #02dbe7;
+  --color-accent: #f2a93b;
+  --color-background: #ffffff;
+  --color-text: #10243e;
+
+  --color-surface: #ffffff;
+  --color-muted: color-mix(in srgb, var(--color-text) 65%, var(--color-background));
+  --color-border: color-mix(in srgb, var(--color-text) 18%, var(--color-background));
+  --color-tint: color-mix(in srgb, var(--color-primary) 5%, var(--color-background));
+  --color-danger: #c62828;
+  --color-check: #138a7e;
+  --color-teal: #00695c;
+
+  --font-main: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  --font-heading: var(--font-main);
+
+  --radius: 10px;
+  --tap: 44px;
+}

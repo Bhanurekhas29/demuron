@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Never serve settings, SQL, docs or internal PHP folders
+<FilesMatch "(^\.|\.(sql|md|json|lock)$|^router\.php$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|database)(/|$) - [F,L]
+</IfModule>

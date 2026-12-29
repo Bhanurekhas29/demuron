@@ -1,0 +1,46 @@
+.expertise { position: relative; overflow: hidden; isolation: isolate; background: color-mix(in srgb, var(--color-primary) 4%, var(--color-background)); }
+.expertise-body { padding: 3rem 1.25rem 2.5rem; }
+.expertise-label { display: flex; align-items: center; gap: 0.75rem; margin: 0; color: var(--color-accent); font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.expertise-label::before { content: ''; flex: none; width: 40px; height: 3px; background: var(--color-accent); }
+.expertise h2 { margin: 1rem 0 0; color: var(--color-primary); font-size: clamp(1.9rem, 3.2vw, 3.6rem); line-height: 1.18; }
+.expertise h2 span, .expertise h2 em { display: block; }
+.expertise h2 em { color: var(--color-secondary); font-style: normal; }
+.expertise-description { max-width: 46rem; margin: 1.25rem 0 0; color: color-mix(in srgb, var(--color-text) 68%, var(--color-background)); font-size: clamp(1rem, 1.12vw, 1.28rem); line-height: 1.65; }
+.expertise-photo { display: block; width: 100%; height: 340px; object-fit: cover; object-position: center 18%; }
+
+.trades { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.trade { position: relative; width: 100%; max-width: 420px; aspect-ratio: 408 / 260; container-type: inline-size; transition: transform 0.3s; }
+.trade.sky { --trade: var(--color-secondary); --on-trade: var(--color-primary); }
+.trade.orange { --trade: var(--color-accent); --on-trade: var(--color-primary); }
+.trade.navy { --trade: var(--color-primary); --on-trade: var(--color-background); }
+.trade svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--color-primary) 16%, transparent)); }
+.trade-frame { fill: var(--color-background); stroke: transparent; stroke-width: 4; transition: stroke 0.3s; }
+.trade-wedge { fill: var(--color-background); }
+.trade-tab { fill: var(--trade); }
+/* The hover border takes the colour of the number */
+.trade:hover { transform: translateY(-4px); }
+.trade:hover .trade-frame { stroke: var(--trade); }
+.trade-number { position: absolute; top: 12%; left: 17.5%; color: var(--on-trade); font-size: 7.4cqw; font-weight: 700; line-height: 1; }
+.trade-icon { position: absolute; top: 49%; left: 8.5%; display: grid; place-items: center; width: 11cqw; aspect-ratio: 1; border-radius: 50%; background: var(--trade); color: var(--on-trade); }
+.trade-icon svg { width: 55%; height: 55%; filter: none; }
+.trade h3 { position: absolute; top: 67%; left: 8.5%; width: 41%; margin: 0; color: var(--color-primary); font-size: 5.9cqw; line-height: 1.3; }
+
+@media (min-width: 640px) {
+  .trades { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .expertise-body { --pad: max(2rem, calc((100vw - 1440px) / 2 + 2rem)); padding: 2rem 0 2.5rem var(--pad); }
+  .expertise-body > * { position: relative; }
+  .expertise-description { max-width: min(46rem, 50vw); }
+  .trades { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 0; width: calc(74vw - var(--pad)); }
+  /* the slanted cards tuck into each other, as in the design */
+  .trade { width: 107.5%; max-width: none; justify-self: start; }
+  .expertise.no-photo .trades { width: auto; padding-right: var(--pad); }
+  .expertise-photo { position: absolute; z-index: -1; top: 0; right: 0; width: 58%; height: 100%; object-position: center 12%; clip-path: polygon(38.8% 0, 100% 0, 100% 100%, 0 100%); }
+}
+@media (min-width: 1280px) {
+  .trades { width: calc(65vw - var(--pad)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trade, .trade-frame { transition: none; }
+}
