@@ -21,7 +21,7 @@
 #root .clients h2, #root .clients > p { padding-right: 0; padding-left: 0; }
 
 /* About Us, Services, Projects, Contact */
-#root .about-page section:not(.ct-office) { padding-right: var(--side); padding-left: var(--side); }
+#root .about-page section { padding-right: var(--side); padding-left: var(--side); }
 
 @media (min-width: 1024px) {
   /* These two have a photo that runs to the right edge; their text lines up with the rest */
@@ -32,7 +32,6 @@
   #root .together-banner { padding-right: 3rem; padding-left: 3rem; }
   #root .together-stats { margin-right: 2rem; margin-left: 2rem; }
   #root .au-connect > div { padding-right: 3rem; padding-left: 3rem; }
-  #root .ct-office > div { padding-left: var(--side-in); }
 }
 @media (min-width: 640px) {
   #root .pj-tabs { margin-right: var(--side); margin-left: var(--side); }

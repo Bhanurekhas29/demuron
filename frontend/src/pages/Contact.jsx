@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Building, Building2, Mail, MapPin, Phone, Send, SquarePen, User } from 'lucide-react';
+import { Building, Building2, Mail, MapPin, Navigation, Phone, Send, SquarePen, User } from 'lucide-react';
 import { useSite } from '../config/SiteContext.jsx';
 import { apiRequest } from '../services/api.js';
 import { Button, photo } from './AboutUs.jsx';
@@ -170,10 +170,19 @@ function Office({ data: { settings: s }, contact }) {
         <h2>{s.title} <em>{s.highlight}</em></h2>
         {s.description && <p className="ct-intro">{s.description}</p>}
         {address.length > 0 && (
-          <p className="ct-address"><MapPin size={22} aria-hidden="true" /><span>{address.map((line) => <span key={line}>{line}</span>)}</span></p>
+          <p className="ct-address"><i><MapPin size={22} aria-hidden="true" /></i><span>{address.map((line) => <span key={line}>{line}</span>)}</span></p>
+        )}
+        {map && (
+          <a className="ct-directions" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.map_query)}`}>
+            <Navigation size={18} aria-hidden="true" /> Get Directions
+          </a>
         )}
       </div>
-      {map && <iframe title="Map showing our office" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(s.map_query)}&output=embed`} />}
+      {map && (
+        <div className="ct-map">
+          <iframe title="Map showing our office" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(s.map_query)}&output=embed`} />
+        </div>
+      )}
     </section>
   );
 }

@@ -49,18 +49,22 @@
 .ct-result.ok { color: var(--color-teal); }
 
 /* Office location */
-.ct-office { display: grid; background: var(--color-primary); color: var(--color-background); }
-.ct-office > div { padding: 3rem 1rem; }
+.ct-office { display: grid; gap: 2rem; padding: 3.5rem 1rem; background: var(--color-primary); color: var(--color-background); }
+.ct-office > div { min-width: 0; }
 .about-page .ct-office .au-label { color: var(--ct-teal); }
 .about-page .ct-office .au-label::before { display: none; }
 .ct-office .au-label::after { content: ''; width: 40px; height: 2px; background: var(--color-accent); }
 .about-page .ct-office h2 { color: var(--color-background); font-size: clamp(2rem, 2.7vw, 3.1rem); }
 .ct-office h2 em { color: var(--ct-teal); }
-.ct-office .ct-intro { opacity: 0.8; }
-.ct-address { display: flex; gap: 0.75rem; margin-top: 1.75rem; line-height: 1.7; }
-.ct-address svg { flex: none; margin-top: 0.2rem; }
+.ct-office .ct-intro { opacity: 0.85; }
+.ct-address { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-background) 16%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--color-background) 7%, transparent); line-height: 1.7; }
+.ct-address i { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--color-accent); color: var(--color-primary); }
 .ct-address span span { display: block; }
-.ct-office iframe { width: 100%; height: 100%; min-height: 320px; border: 0; background: var(--color-tint); }
+.ct-directions { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.4rem; border-radius: 10px; background: var(--color-accent); color: var(--color-primary); font-weight: 700; text-decoration: none; transition: translate 0.2s; }
+.ct-directions:hover { translate: 0 -2px; }
+/* The map sits in a rounded frame edged in the brand colours, clear of any overlap */
+.ct-map { padding: 4px; border-radius: 20px; background: linear-gradient(135deg, var(--ct-teal), var(--color-accent)); box-shadow: 0 22px 44px color-mix(in srgb, black 35%, transparent); }
+.ct-office iframe { display: block; width: 100%; height: 320px; border: 0; border-radius: 16px; background: var(--color-tint); }
 
 /* Closing banner */
 .about-page .ct-connect .au-label { margin: 0 0 1.25rem; color: var(--color-secondary); opacity: 1; }
@@ -79,10 +83,6 @@
 @media (min-width: 1100px) {
   .about-page .ct-hero { min-height: 33.8vw; }
   .ct-touch { grid-template-columns: minmax(0, 480px) minmax(0, 1015px); justify-content: space-between; padding: 3vw 3.6vw 3vw 5.1vw; }
-  .ct-office { grid-template-columns: 36% 1fr; min-height: 376px; }
-  .ct-office > div { align-self: center; padding-left: 4.5vw; }
-  .ct-office:not(.no-map) iframe { clip-path: polygon(130px 0, 100% 0, 100% 100%, 130px 100%, 0 50%); }
-  .ct-office:not(.no-map) { position: relative; }
-  /* Teal and orange edge between the text and the map */
-  .ct-office:not(.no-map)::after { content: ''; position: absolute; top: 0; bottom: 0; left: 36%; width: 160px; background: linear-gradient(var(--ct-teal) 50%, var(--color-accent) 50%); clip-path: polygon(130px 0, 160px 0, 30px 50%, 160px 100%, 130px 100%, 0 50%); pointer-events: none; }
+  .ct-office:not(.no-map) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3.5rem; align-items: center; }
+  .ct-office iframe { height: 420px; }
 }
