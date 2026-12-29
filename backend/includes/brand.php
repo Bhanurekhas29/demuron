@@ -13,3 +13,19 @@ function brand_settings(): array
         'credit_link' => $row['credit_link'] ?? '',
     ];
 }
+
+// The logo file for emails and Excel: the uploaded header logo, or the one that ships with the website
+function brand_logo_path(?string $uploaded): ?string
+{
+    $root = dirname(__DIR__);
+    $places = [
+        dirname($root) . '/frontend/public/images/demuron-logo.png', // on this computer
+        $root . '/images/demuron-logo.png',                          // on the hosted site
+    ];
+    // Excel and older mail apps cannot show WEBP, so that falls back to the bundled logo
+    if ($uploaded && preg_match('/\.(png|jpg|gif)$/', $uploaded)) array_unshift($places, "$root/$uploaded");
+    foreach ($places as $path) {
+        if (is_file($path)) return $path;
+    }
+    return null;
+}

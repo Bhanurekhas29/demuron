@@ -19,7 +19,7 @@ $status = ($input['status'] ?? '') === 'inactive' ? 'inactive' : 'active';
 $errors = [];
 if ($fullName === '') $errors['full_name'] = 'Enter the full name';
 if (!preg_match('/^[A-Za-z0-9._-]{3,60}$/', $username)) $errors['username'] = '3 or more letters, numbers, dots, dashes or underscores';
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Enter a valid email address';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/@[^@]+\.[^@.]{2,}$/', $email)) $errors['email'] = 'Enter a valid email address';
 if ($mobile !== '') {
     $digits = preg_replace('/\D/', '', $mobile);
     if (!preg_match('/^\+?[0-9 -]+$/', $mobile) || strlen($digits) < 10 || strlen($digits) > 15) {

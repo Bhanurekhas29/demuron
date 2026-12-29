@@ -1,11 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
-import { saveUser } from '../../services/access.js';
+import { checkUser, saveUser } from '../../services/access.js';
 import { passwordRules, passwordRuleErrors } from '../../utils/passwordRules.js';
 import { menu, ACTIONS } from '../config/menu.js';
 import { Field, PasswordInput } from './Form.jsx';
 
 const pages = menu.filter((entry) => entry.group !== 'access');
+
+// The same rules are checked again by the server
+const USERNAME = /^[A-Za-z0-9._-]{3,60}$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
+const USERNAME_HELP = '3 or more letters, numbers, dots, dashes or underscores';
+
+// Asks the server, shortly after typing stops, whether a username or email is already used
+function useAvailability(field, value, valid, id) {
+  const [answer, setAnswer] = useState({ value: '', free: true });
+  useEffect(() => {
+    if (!valid) return undefined;
+    let current = true;
+    const timer = setTimeout(() => {
+      // A failed check is silent: saving checks again
+      checkUser(field, value, id).then((data) => current && setAnswer({ value, free: data.available })).catch(() => {});
+    }, 400);
+    return () => { current = false; clearTimeout(timer); };
+  }, [field, value, valid, id]);
+  if (!valid || answer.value !== value) return '';
+  return answer.free ? 'free' : 'taken';
+}
 
 export default function UserModal({ user, isSelf, onClose, onSaved, notify }) {
   const dialog = useRef(null);
@@ -19,12 +40,22 @@ export default function UserModal({ user, isSelf, onClose, onSaved, notify }) {
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
 
+  const username = values.username.trim();
+  const email = values.email.trim();
+  const usernameState = useAvailability('username', username, USERNAME.test(username), user?.id ?? 0);
+  const emailState = useAvailability('email', email, EMAIL.test(email), user?.id ?? 0);
+  const free = (text) => <span className="available" role="status">✓ {text}</span>;
+
   useEffect(() => {
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
 
   const set = (name) => (event) => {
-    setValues({ ...values, [name]: event.target.value });
+    let { value } = event.target;
+    // The mobile field takes digits and the usual separators only, typed or pasted
+    if (name === 'mobile') value = value.replace(/[^\d +-]/g, '');
+    if (name === 'username' || name === 'email') value = value.replace(/\s/g, '');
+    setValues({ ...values, [name]: value });
     setErrors({ ...errors, [name]: '' });
     setDirty(true);
   };
@@ -43,8 +74,14 @@ export default function UserModal({ user, isSelf, onClose, onSaved, notify }) {
     event.preventDefault();
     const next = {};
     if (!values.full_name.trim()) next.full_name = 'Enter the full name';
-    if (!values.username.trim()) next.username = 'Enter a username';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = 'Enter a valid email address';
+    if (!USERNAME.test(username)) next.username = username ? USERNAME_HELP : 'Enter a username';
+    else if (usernameState === 'taken') next.username = 'This username is already used';
+    if (!EMAIL.test(email)) next.email = 'Enter a valid email address';
+    else if (emailState === 'taken') next.email = 'This email is already used';
+    const digits = values.mobile.replace(/\D/g, '').length;
+    if (values.mobile.trim() && (!/^\+?[\d -]+$/.test(values.mobile.trim()) || digits < 10 || digits > 15)) {
+      next.mobile = 'Use 10 to 15 digits, for example +971 50 123 4567';
+    }
     if (!user || values.password || values.confirm_password) {
       if (passwordRuleErrors(values.password).length) next.password = 'The password does not meet all the rules';
       if (values.password !== values.confirm_password) next.confirm_password = 'Passwords do not match';
@@ -79,9 +116,11 @@ export default function UserModal({ user, isSelf, onClose, onSaved, notify }) {
         <div className="user-body">
           <div className="grid">
             <Field label="Full name *" error={errors.full_name}><input value={values.full_name} onChange={set('full_name')} maxLength={100} /></Field>
-            <Field label="Username *" error={errors.username}><input value={values.username} onChange={set('username')} maxLength={60} autoCapitalize="none" autoComplete="off" /></Field>
-            <Field label="Email *" error={errors.email}><input type="email" value={values.email} onChange={set('email')} maxLength={190} autoComplete="off" /></Field>
-            <Field label="Mobile number" error={errors.mobile}><input type="tel" value={values.mobile} onChange={set('mobile')} maxLength={20} placeholder="+971 50 123 4567" /></Field>
+            <Field label="Username *" error={errors.username || (usernameState === 'taken' ? 'This username is already used' : '')}
+              help={usernameState === 'free' ? free('Username is available') : USERNAME_HELP}><input value={values.username} onChange={set('username')} maxLength={60} autoCapitalize="none" autoComplete="off" /></Field>
+            <Field label="Email *" error={errors.email || (emailState === 'taken' ? 'This email is already used' : '')}
+              help={emailState === 'free' ? free('Email is available') : undefined}><input type="email" value={values.email} onChange={set('email')} maxLength={190} autoComplete="off" /></Field>
+            <Field label="Mobile number" error={errors.mobile}><input type="tel" inputMode="tel" value={values.mobile} onChange={set('mobile')} maxLength={20} placeholder="+971 50 123 4567" /></Field>
             <Field label={user ? 'New password' : 'Password *'} help={user ? 'Leave blank to keep the current password.' : undefined} error={errors.password}>
               <PasswordInput value={values.password} onChange={set('password')} autoComplete="new-password" />
             </Field>

@@ -52,7 +52,7 @@ function Detail({ enquiry, timeFormat, canEdit, canDelete, onUnread, onArchive, 
     ['Phone', <><a href={`tel:${enquiry.phone.replace(/[^+\d]/g, '')}`}>{enquiry.phone}</a><CopyButton value={enquiry.phone} label="phone number" /></>],
     ['Service', enquiry.service],
     ['Project location', enquiry.project_location],
-    ['Received', formatDateTime(enquiry.created_at, timeFormat)],
+    ['Received', `${formatDateTime(enquiry.created_at, timeFormat)}, Dubai time`],
   ];
   return (
     <dialog ref={dialog} className="modal enquiry-modal" onClose={onClose} aria-labelledby="enquiry-name">
@@ -175,7 +175,7 @@ export default function Enquiries() {
 
   return (
     <>
-      <PageHeader title="Enquiries" description="Messages sent from the website contact form.">
+      <PageHeader title="Enquiries" description="Messages sent from the website contact form. All times are Dubai time.">
         <button type="button" className="btn with-icon" onClick={download} disabled={exporting || !data?.total}>
           <Download size={18} /> {exporting ? 'Preparing…' : 'Export to Excel'}
         </button>

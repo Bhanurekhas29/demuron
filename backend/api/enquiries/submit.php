@@ -61,15 +61,13 @@ try {
         require_once dirname(__DIR__, 2) . '/includes/brand.php';
         require_once dirname(__DIR__, 2) . '/includes/enquiry_email.php';
         $brand = brand_settings();
-        // The uploaded header logo, or the one that ships with the website
-        $logo = dirname(__DIR__, 2) . '/' . $brand['header_logo'];
-        if (!$brand['header_logo'] || !is_file($logo)) $logo = dirname(__DIR__, 3) . '/frontend/public/images/demuron-logo.png';
+        $logo = brand_logo_path($brand['header_logo']);
         $mail = configured_mailer($settings);
         // The team replies from their own program, so no customer Reply-To
         $mail->clearReplyTos();
         $mail->addAddress($to);
-        $cid = is_file($logo) && $mail->addEmbeddedImage($logo, 'logo') ? 'cid:logo' : '';
-        $message = enquiry_email($data, $brand['website_name'], date('d/m/Y ' . TIME_FORMAT), $cid);
+        $cid = $logo && $mail->addEmbeddedImage($logo, 'logo') ? 'cid:logo' : '';
+        $message = enquiry_email($data, $brand['website_name'], date('d/m/Y ' . TIME_FORMAT), $cid, $brand['slogan']);
         $mail->isHTML(true);
         $mail->Subject = $message['subject'];
         $mail->Body = $message['html'];
