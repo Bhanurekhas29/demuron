@@ -100,6 +100,8 @@ function EnquiryForm({ settings: s, options }) {
   }, [wanted, options]);
 
   const change = (name, value) => {
+    // The phone field takes digits and the usual separators only, typed or pasted
+    if (name === 'phone') value = value.replace(/[^\d\s()+-]/g, '');
     setValues((old) => ({ ...old, [name]: value }));
     if (errors[name]) setErrors((old) => ({ ...old, [name]: '' }));
   };
@@ -155,7 +157,7 @@ function EnquiryForm({ settings: s, options }) {
                 </select>
               )}
               {name === 'message' && <textarea {...props} rows={5} maxLength={max} placeholder={s.message_hint} />}
-              {name !== 'service' && name !== 'message' && <input {...props} type={type} maxLength={max} autoComplete={autoComplete} placeholder={s[`${key}_hint`]} />}
+              {name !== 'service' && name !== 'message' && <input {...props} type={type} maxLength={max} autoComplete={autoComplete} inputMode={name === 'phone' ? 'tel' : undefined} placeholder={s[`${key}_hint`]} />}
             </div>
             {errors[name] && <p className="ct-error" id={`ct-${name}-error`} role="alert">{errors[name]}</p>}
           </div>
