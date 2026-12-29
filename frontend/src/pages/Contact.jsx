@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { Building, Building2, Mail, MapPin, Navigation, Phone, Send, SquarePen, User } from 'lucide-react';
+import { Building, Building2, Mail, MapPin, Navigation, Phone, Send, SquarePen, User, X } from 'lucide-react';
 import { useSite } from '../config/SiteContext.jsx';
 import { apiRequest } from '../services/api.js';
 import { Button, photo } from './AboutUs.jsx';
@@ -48,6 +48,43 @@ const FIELDS = [
 ];
 const empty = Object.fromEntries([...FIELDS.map((f) => [f.name, '']), ['website', '']]);
 
+// Shown over the page once an enquiry has been saved
+function SentPopup({ message, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    if (!dialog.current.open) dialog.current.showModal();
+  }, []);
+  return (
+    <dialog ref={dialog} className="ct-sent" onClose={onClose} aria-labelledby="ct-sent-title" aria-describedby="ct-sent-text">
+      <button type="button" className="ct-sent-x" aria-label="Close" onClick={() => dialog.current.close()}><X size={20} /></button>
+      <svg className="ct-sent-art" viewBox="0 0 330 210" aria-hidden="true">
+        <rect className="sky" width="330" height="210" />
+        <circle className="halo" cx="165" cy="112" r="86" />
+        <circle className="halo two" cx="165" cy="112" r="62" />
+        <g className="gold">
+          <path d="M58 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" />
+          <path d="M276 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" />
+        </g>
+        <g className="cyan"><circle cx="262" cy="48" r="6" /><circle cx="52" cy="142" r="4" /></g>
+        <path className="back" d="M95 100L165 52l70 48v72H95Z" />
+        <g className="letter">
+          <rect x="112" y="60" width="106" height="98" rx="8" />
+          <path d="M128 82h50M128 98h74M128 114h62" />
+        </g>
+        <path className="front" d="M95 100l70 46 70-46v72a8 8 0 0 1-8 8H103a8 8 0 0 1-8-8Z" />
+        <path className="fold" d="M97 178l68-48 68 48" />
+        <g className="seal">
+          <circle cx="228" cy="80" r="27" />
+          <path d="M216 80l8 8 16-17" />
+        </g>
+      </svg>
+      <h3 id="ct-sent-title">Enquiry Sent!</h3>
+      <p id="ct-sent-text">{message}</p>
+      <button type="button" className="ct-sent-done" onClick={() => dialog.current.close()}>Done</button>
+    </dialog>
+  );
+}
+
 function EnquiryForm({ settings: s, options }) {
   const [params] = useSearchParams();
   const [values, setValues] = useState(empty);
@@ -92,6 +129,7 @@ function EnquiryForm({ settings: s, options }) {
   };
 
   return (
+    <>
     <form className="ct-form" onSubmit={submit} noValidate>
       <header>
         <span><SquarePen size={30} aria-hidden="true" /></span>
@@ -127,9 +165,11 @@ function EnquiryForm({ settings: s, options }) {
       <input className="ct-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => change('website', e.target.value)} />
       <div className="wide">
         <button type="submit" disabled={sending}>{sending ? 'Sending…' : s.button_label} <Send size={18} aria-hidden="true" /></button>
-        {result && <p className={result.ok ? 'ct-result ok' : 'ct-result'} role="status">{result.text}</p>}
+        {result && !result.ok && <p className="ct-result" role="alert">{result.text}</p>}
       </div>
     </form>
+    {result?.ok && <SentPopup message={result.text} onClose={() => setResult(null)} />}
+    </>
   );
 }
 

@@ -46,7 +46,6 @@
 .ct-form button svg { color: var(--color-accent); }
 .ct-form button:disabled { opacity: 0.6; cursor: wait; }
 .ct-result { margin: 1rem 0 0; color: #c62828; font-weight: 600; }
-.ct-result.ok { color: var(--color-teal); }
 
 /* Office location */
 .ct-office { display: grid; gap: 2rem; padding: 3.5rem 1rem; background: var(--color-primary); color: var(--color-background); }
@@ -86,3 +85,32 @@
   .ct-office:not(.no-map) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3.5rem; align-items: center; }
   .ct-office iframe { height: 420px; }
 }
+
+/* The popup after an enquiry is sent: a letter rising out of an envelope */
+.ct-sent { width: min(400px, calc(100% - 2rem)); padding: 0 1.5rem 1.5rem; overflow: hidden auto; border: 0; border-radius: 24px; background: var(--color-background); color: var(--color-primary); text-align: center; box-shadow: 0 30px 70px color-mix(in srgb, var(--color-primary) 45%, transparent); }
+.ct-sent[open] { animation: ct-pop 0.35s ease both; }
+.ct-sent::backdrop { background: color-mix(in srgb, var(--color-primary) 70%, transparent); backdrop-filter: blur(3px); }
+.ct-sent-art { display: block; width: calc(100% + 3rem); margin: 0 -1.5rem 1.25rem; }
+.ct-sent-art .sky { fill: color-mix(in srgb, var(--color-secondary) 7%, var(--color-background)); }
+.ct-sent-art .halo { fill: color-mix(in srgb, var(--color-secondary) 15%, var(--color-background)); }
+.ct-sent-art .halo.two { fill: color-mix(in srgb, var(--color-secondary) 25%, var(--color-background)); }
+.ct-sent-art .gold { fill: var(--color-accent); }
+.ct-sent-art .cyan { fill: var(--color-secondary); }
+.ct-sent-art .back { fill: var(--color-primary); }
+.ct-sent-art .front { fill: color-mix(in srgb, var(--color-primary) 80%, var(--color-secondary)); }
+.ct-sent-art .fold { fill: none; stroke: var(--color-secondary); stroke-width: 2; }
+.ct-sent-art .letter rect { fill: var(--color-background); stroke: color-mix(in srgb, var(--color-primary) 20%, var(--color-background)); }
+.ct-sent-art .letter path { stroke: color-mix(in srgb, var(--color-primary) 20%, var(--color-background)); stroke-width: 6; stroke-linecap: round; }
+.ct-sent-art .seal circle { fill: var(--color-accent); stroke: var(--color-background); stroke-width: 5; }
+.ct-sent-art .seal path { fill: none; stroke: var(--color-background); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ct-sent-art .letter { animation: ct-rise 0.8s 0.25s ease-out both; }
+.ct-sent-art .seal { transform-origin: 228px 80px; animation: ct-stamp 0.4s 0.95s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.ct-sent h3 { margin: 0 0 0.6rem; font-size: 1.6rem; }
+.ct-sent p { margin: 0 0 1.5rem; line-height: 1.6; opacity: 0.85; }
+.ct-sent button { border: 0; font: inherit; cursor: pointer; }
+.ct-sent .ct-sent-done { width: 100%; min-height: 48px; border-radius: 12px; background: var(--color-primary); color: var(--color-background); font-weight: 700; }
+.ct-sent-x { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: transparent; color: var(--color-primary); }
+@keyframes ct-pop { from { opacity: 0; transform: translateY(20px) scale(0.94); } }
+@keyframes ct-rise { from { transform: translateY(46px); } }
+@keyframes ct-stamp { from { opacity: 0; transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .ct-sent[open], .ct-sent-art .letter, .ct-sent-art .seal { animation: none; } }
